@@ -62,6 +62,7 @@
 | halong_sailing.jpg | 하노이·하롱 카드, 크루즈 배너 | Sailing in Ha Long Bay, Vietnam.jpg | Vyacheslav Argenberg | CC BY 4.0 |
 | vungtau_beach.jpg | 호치민·붕따우 카드 | Bai Truoc Vung Tau.jpg | NDTK08 | CC BY 4.0 |
 | nhatrang_beach.jpg | 나트랑 카드 | Nha Trang Beach (Flickr, Openverse 검색) | NH53 | CC BY 2.0 |
+| flight_clouds.jpg | 항공권 페이지 상단 | Soaring between the clouds (Flickr, Openverse 검색) | Lenny K Photography | CC BY 2.0 |
 | golf_hue.jpg | 골프 스토리, 골프 배너 | Sân Golf Huế.jpg | Christophe95 | CC BY-SA 4.0 |
 
 - 나트랑 사진은 흐린 날 사진이라 좋은 사진으로 꼭 교체 필요
