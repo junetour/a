@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>상현투어 메인</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700;900&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF8F3}
+a{color:#14181F;text-decoration:none}a:hover{color:#7E6230}
+.serif{font-family:'Noto Serif KR',serif}
+.latin{font-family:'Cormorant Garamond',serif;letter-spacing:3px}
+.mbar{display:none}
+.qmenu{display:flex}
+@media (max-width:720px){.mbar{display:flex}.qmenu{display:none}.hero-h{font-size:34px !important}.sec-h{font-size:28px !important}}
+input,select,textarea,button{font:inherit}
+</style>
+</helmet>
+<div style="font-family: 'Noto Sans KR', system-ui, sans-serif; color: #14181F; background: #FAF8F3; min-height: 100vh">
+
+<div style="background: #0C0F14; color: #A9AEB8; font-size: 13px">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; min-height: 40px">
+<span>무안·청주·김해·대구 지방공항 출발 전문 여행사</span>
+<div style="display: flex; flex-wrap: wrap; gap: 4px">
+<a href="#lookup" style="padding: 10px 12px; color: #D9C39A; font-weight: 700">예약조회</a>
+<a href="#notice" style="padding: 10px 12px; color: #A9AEB8">공지사항</a>
+<a href="#consult" style="padding: 10px 12px; color: #A9AEB8">1:1 상담</a>
+<a href="tel:" style="padding: 10px 12px; color: #FFFFFF; font-weight: 700">상담 [대표번호]</a>
+</div>
+</div>
+</div>
+
+<header style="background: #14181F; color: #FFFFFF; border-bottom: 1px solid #262C36">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; min-height: 84px">
+<a href="#top" style="display: flex; flex-direction: column; color: #FFFFFF">
+<span class="serif" style="font-size: 26px; font-weight: 900; letter-spacing: 2px">상현투어</span>
+<span class="latin" style="font-size: 12px; color: #D9C39A">SANGHYUN TOUR</span>
+</a>
+<nav aria-label="주 메뉴" style="display: flex; flex-wrap: wrap; gap: 2px; font-size: 15px">
+<a href="#deals" style="padding: 12px 12px; color: #D9C39A; font-weight: 700">특가</a>
+<a href="#collection" style="padding: 12px 12px; color: #E8E4DA">베트남</a>
+<a href="#collection" style="padding: 12px 12px; color: #E8E4DA">태국·라오스</a>
+<a href="#collection" style="padding: 12px 12px; color: #E8E4DA">일본·중국</a>
+<a href="#theme" style="padding: 12px 12px; color: #E8E4DA">크루즈·골프</a>
+<a href="Flight.dc.html" style="padding: 12px 12px; color: #E8E4DA">항공권</a>
+<a href="#group" style="padding: 12px 12px; color: #E8E4DA">단체·연수</a>
+<a href="#about" style="padding: 12px 12px; color: #E8E4DA">회사소개</a>
+<a href="#reviews" style="padding: 12px 12px; color: #E8E4DA">여행후기</a>
+</nav>
+<a href="#consult" style="padding: 12px 22px; border: 1px solid #D9C39A; color: #D9C39A; font-weight: 700; font-size: 15px">상담 신청</a>
+</div>
+</header>
+
+<section id="top" aria-label="메인 영상" style="position: relative; background: #1E2A33; color: #FFFFFF; min-height: 720px; display: flex; overflow: hidden">
+<img src="/_blob/7dd549080a58f3cdc888597fd4ddd6c6" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: #0E141B; opacity: 0.45"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 420px; background: #0E141B; opacity: 0.45"></div>
+<span style="position: absolute; top: 24px; right: 24px; font-size: 12px; color: #E3E7EA; background: #14181F; padding: 6px 12px">임시 사진 · 추후 메인 영상으로 교체</span>
+<div style="position: relative; max-width: 1240px; width: 100%; margin: 0 auto; padding: 120px 24px 56px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; gap: 0">
+<div style="max-width: 760px">
+<div class="latin" style="font-size: 15px; color: #D9C39A">PREMIUM TRAVEL DESIGN</div>
+<h1 class="serif hero-h" style="margin: 18px 0 0; font-size: 64px; line-height: 1.22; font-weight: 700">여행의 품격을<br>설계합니다</h1>
+<p style="margin: 22px 0 0; font-size: 18px; line-height: 1.8; color: #E3E7EA">노팁·노옵션 고품격 패키지부터 기관·기업 단체 연수까지.<br>집 가까운 지방공항에서, 상현투어가 처음부터 끝까지 함께합니다.</p>
+</div>
+<div style="margin-top: 36px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px">
+<form onSubmit="{{noSubmit}}" style="flex: 0 1 680px; display: flex; flex-wrap: wrap; gap: 1px; background: #3A414D">
+<label style="flex: 1 1 130px; display: flex; flex-direction: column; padding: 10px 14px; background: #FFFFFF; color: #5E5A52; font-size: 12px; font-weight: 700">출발 공항<select style="border: 0; background: transparent; font-size: 16px; font-weight: 700; color: #14181F; min-height: 30px"><option>무안</option><option>청주</option><option>김해</option><option>대구</option></select></label>
+<label style="flex: 1 1 130px; display: flex; flex-direction: column; padding: 10px 14px; background: #FFFFFF; color: #5E5A52; font-size: 12px; font-weight: 700">여행지<input type="text" placeholder="다낭, 방콕…" style="border: 0; font-size: 16px; font-weight: 700; color: #14181F; min-height: 30px; min-width: 0"></label>
+<label style="flex: 1 1 120px; display: flex; flex-direction: column; padding: 10px 14px; background: #FFFFFF; color: #5E5A52; font-size: 12px; font-weight: 700">출발월<input type="month" style="border: 0; font-size: 15px; font-weight: 700; color: #14181F; min-height: 30px; min-width: 0"></label>
+<button type="submit" style="flex: 0 0 auto; min-height: 64px; padding: 0 28px; border: 0; background: #D9C39A; color: #14181F; font-size: 17px; font-weight: 700; cursor: pointer">상품 검색</button>
+</form>
+<button type="button" onClick="{{toggleVideo}}" aria-label="{{videoLabel}}" style="min-height: 48px; padding: 0 18px; display: flex; align-items: center; gap: 10px; border: 1px solid #A9B6BF; background: transparent; color: #FFFFFF; font-size: 14px; cursor: pointer">
+<sc-if value="{{playing}}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16"/><rect x="14" y="4" width="5" height="16"/></svg></sc-if>
+<sc-if value="{{paused}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></sc-if>
+{{videoLabel}}
+</button>
+</div>
+</div>
+</section>
+
+<section aria-label="여행지 스토리" style="background: #14181F">
+<div style="max-width: 1240px; margin: 0 auto; padding: 80px 24px 0; color: #FFFFFF">
+<div class="latin" style="font-size: 15px; color: #D9C39A">DESTINATION STORY</div>
+<h2 class="serif sec-h" style="margin: 8px 0 0; font-size: 36px; font-weight: 700">스크롤로 만나는 상현투어의 여행지</h2>
+</div>
+<div style="max-width: 1240px; margin: 0 auto; padding: 32px 24px 80px">
+<sc-for list="{{stories}}" as="s" hint-placeholder-count="4">
+<article style="position: sticky; top: 24px; margin-bottom: 40px; min-height: 520px; background: {{s.bg}}; color: #FFFFFF; display: flex; flex-wrap: wrap; border: 1px solid #3A414D">
+<div style="flex: 1 1 480px; min-height: 340px; position: relative; background: {{s.photo}}; overflow: hidden"><img src="{{s.img}}" alt="{{s.alt}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></div>
+<div style="flex: 1 1 380px; padding: 48px 44px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 14px">
+<span class="latin" style="font-size: 18px; color: #D9C39A">{{s.no}} / 04</span>
+<h3 class="serif" style="margin: 0; font-size: 40px; font-weight: 700">{{s.city}}</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.8; color: #E3E7EA">{{s.copy}}</p>
+<span style="font-size: 15px; color: #C9CCD3">{{s.meta}}</span>
+<a href="ProductDetail.dc.html" style="align-self: flex-start; margin-top: 10px; min-height: 52px; padding: 0 26px; display: inline-flex; align-items: center; background: #D9C39A; color: #14181F; font-weight: 700">일정 자세히 보기</a>
+</div>
+</article>
+</sc-for>
+</div>
+</section>
+
+<section aria-label="공항 수송 안내" style="background: #262C36; color: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#D9C39A" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M3 11h18M7 17v2M17 17v2"/></svg>
+<span style="font-size: 16px; font-weight: 700">공항 수송 서비스</span>
+<span style="font-size: 15px; color: #C9CCD3">[출발 지역] ↔ 청주·김해공항 왕복 수송 포함 상품 운영</span>
+</div>
+<a href="#consult" style="padding: 10px 0; color: #D9C39A; font-weight: 700">수송 안내 자세히 →</a>
+</div>
+</section>
+
+<section aria-label="신뢰 정보" style="background: #FFFFFF; border-bottom: 1px solid #E6E1D6">
+<div style="max-width: 1240px; margin: 0 auto; padding: 26px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px">
+<sc-for list="{{trust}}" as="t" hint-placeholder-count="4">
+<div style="display: flex; gap: 14px; align-items: center">
+<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#7E6230" stroke-width="1.5" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+<div><div style="font-weight: 700; font-size: 15px">{{t.t}}</div><div style="font-size: 13px; color: #5E5A52">{{t.d}}</div></div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section id="deals" style="max-width: 1240px; margin: 0 auto; padding: 80px 24px 24px; display: flex; flex-wrap: wrap; gap: 32px">
+<div style="flex: 999 1 640px; min-width: 0">
+<div class="latin" style="font-size: 15px; color: #7E6230">SPECIAL OFFER</div>
+<h2 class="serif sec-h" style="margin: 8px 0 0; font-size: 36px; font-weight: 700">이번 주 특가</h2>
+<div style="margin-top: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px">
+<sc-for list="{{deals}}" as="d" hint-placeholder-count="2">
+<a href="ProductDetail.dc.html" style="display: flex; flex-direction: column; gap: 10px; background: #FFFFFF; border: 1px solid #E6E1D6; padding: 24px; color: #14181F">
+<div style="display: flex; justify-content: space-between; gap: 8px"><span style="font-size: 13px; color: #5E5A52">{{d.dep}}</span><span style="{{d.stStyle}}">{{d.status}}</span></div>
+<span style="font-size: 18px; font-weight: 700; line-height: 1.45">{{d.title}}</span>
+<span style="font-size: 14px; color: #5E5A52">출발 {{d.date}} · {{d.air}}</span>
+<span style="font-size: 24px; font-weight: 700; color: #7E6230">{{d.price}}<span style="font-size: 14px; color: #14181F; font-weight: 500">원~</span></span>
+</a>
+</sc-for>
+</div>
+</div>
+<div id="notice" style="flex: 1 1 320px; min-width: 0">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h2 class="serif" style="margin: 30px 0 0; font-size: 24px; font-weight: 700">새소식</h2>
+<a href="#notice" style="font-size: 14px; padding: 8px 0">더보기 +</a>
+</div>
+<ul style="margin: 16px 0 0; padding: 0; list-style: none; border-top: 2px solid #14181F">
+<sc-for list="{{notices}}" as="n" hint-placeholder-count="4">
+<li style="display: flex; justify-content: space-between; gap: 12px; padding: 15px 0; border-bottom: 1px solid #E6E1D6; font-size: 15px"><a href="#notice">{{n.t}}</a><span style="flex: 0 0 auto; color: #5E5A52; font-size: 13px">{{n.d}}</span></li>
+</sc-for>
+</ul>
+</div>
+</section>
+
+<section id="collection" style="max-width: 1240px; margin: 0 auto; padding: 80px 24px 24px">
+<div style="text-align: center">
+<div class="latin" style="font-size: 15px; color: #7E6230">SIGNATURE COLLECTION</div>
+<h2 class="serif sec-h" style="margin: 10px 0 0; font-size: 40px; font-weight: 700">상현투어 시그니처 여행</h2>
+<p style="margin: 14px 0 0; font-size: 16px; color: #5E5A52">팁도, 선택관광 강요도 없는 고품격 일정만 엄선했습니다.</p>
+</div>
+<div style="margin-top: 44px; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 28px">
+<sc-for list="{{products}}" as="c" hint-placeholder-count="6">
+<div style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E6E1D6">
+<a href="ProductDetail.dc.html" style="position: relative; height: 210px; background: {{c.bg}}; overflow: hidden; color: #FFFFFF">
+<sc-if value="{{c.hasImg}}" hint-placeholder-val="{{ true }}"><img src="{{c.img}}" alt="{{c.alt}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></sc-if>
+<div style="position: relative; height: 100%; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between">
+<span style="align-self: flex-start; padding: 5px 12px; background: #14181F; color: #D9C39A; font-size: 12px; font-weight: 700">{{c.badge}}</span>
+<span class="serif" style="align-self: flex-start; padding: 4px 12px; background: #14181F; font-size: 26px; font-weight: 700">{{c.city}}</span>
+</div>
+</a>
+<div style="padding: 20px 22px 0; display: flex; flex-direction: column; gap: 7px">
+<span style="font-size: 13px; color: #5E5A52">{{c.dep}} · {{c.days}}</span>
+<span style="font-size: 18px; font-weight: 700; line-height: 1.45">{{c.title}}</span>
+<span style="font-size: 13px; color: #5E5A52">{{c.note}}</span>
+<span style="margin-top: 6px; font-size: 22px; font-weight: 700; color: #7E6230">{{c.price}}<span style="font-size: 14px; font-weight: 500; color: #14181F">원~</span></span>
+</div>
+<div style="margin-top: 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #EFEBE2; font-size: 14px; font-weight: 700">
+<a href="#calendar" style="min-height: 48px; display: flex; align-items: center; justify-content: center">출발일정</a>
+<a href="ProductDetail.dc.html" style="min-height: 48px; display: flex; align-items: center; justify-content: center; border-left: 1px solid #EFEBE2">상세보기</a>
+<a href="#consult" style="min-height: 48px; display: flex; align-items: center; justify-content: center; border-left: 1px solid #EFEBE2; color: #7E6230">채팅상담</a>
+</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section id="calendar" style="max-width: 1240px; margin: 0 auto; padding: 80px 24px 24px">
+<div class="latin" style="font-size: 15px; color: #7E6230">DEPARTURE CALENDAR</div>
+<h2 class="serif sec-h" style="margin: 8px 0 0; font-size: 36px; font-weight: 700">출발일별 요금 · 예약 현황</h2>
+<p style="margin: 10px 0 0; font-size: 15px; color: #5E5A52">무안출발 다낭 3박 5일 고품격 · 출발일마다 요금이 다릅니다.</p>
+<div role="tablist" aria-label="출발 월" style="margin-top: 22px; display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{months}}" as="m" hint-placeholder-count="4">
+<button type="button" role="tab" aria-selected="{{m.on}}" onClick="{{m.pick}}" style="{{m.style}}">{{m.label}}</button>
+</sc-for>
+</div>
+<div style="margin-top: 16px; overflow-x: auto; background: #FFFFFF; border: 1px solid #E6E1D6">
+<table style="width: 100%; min-width: 760px; border-collapse: collapse; font-size: 15px">
+<thead><tr style="background: #14181F; color: #FFFFFF; text-align: left"><th style="padding: 14px 18px; font-weight: 500">출발일</th><th style="padding: 14px 18px; font-weight: 500">귀국일</th><th style="padding: 14px 18px; font-weight: 500">기간</th><th style="padding: 14px 18px; font-weight: 500">항공</th><th style="padding: 14px 18px; font-weight: 500">요금</th><th style="padding: 14px 18px; font-weight: 500">상태</th><th style="padding: 14px 18px; font-weight: 500"><span style="position: absolute; left: -9999px">예약</span></th></tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="4">
+<tr style="border-top: 1px solid #EFEBE2"><td style="padding: 14px 18px; font-weight: 700">{{r.out}}</td><td style="padding: 14px 18px">{{r.back}}</td><td style="padding: 14px 18px">3박 5일</td><td style="padding: 14px 18px">[항공사]</td><td style="padding: 14px 18px; font-weight: 700; color: #7E6230">{{r.price}}</td><td style="padding: 14px 18px"><span style="{{r.stStyle}}">{{r.status}}</span></td><td style="padding: 8px 18px"><a href="ProductDetail.dc.html" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 1px solid #14181F; font-weight: 700; font-size: 14px">일정·예약</a></td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="regions" style="max-width: 1240px; margin: 0 auto; padding: 80px 24px 24px; display: flex; flex-wrap: wrap; gap: 40px">
+<div style="flex: 999 1 600px; min-width: 0">
+<div class="latin" style="font-size: 15px; color: #7E6230">REGIONAL DEPARTURES</div>
+<h2 class="serif sec-h" style="margin: 8px 0 0; font-size: 36px; font-weight: 700">가까운 공항에서 출발하세요</h2>
+<div role="tablist" aria-label="출발 공항" style="margin-top: 24px; display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+<button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
+</sc-for>
+</div>
+<div style="margin-top: 18px; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px">
+<sc-for list="{{region}}" as="r" hint-placeholder-count="4">
+<a href="ProductDetail.dc.html" style="display: flex; gap: 14px; align-items: center; padding: 12px; background: #FFFFFF; border: 1px solid #E6E1D6; color: #14181F">
+<div class="serif" style="flex: 0 0 72px; height: 72px; background: {{r.bg}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; text-align: center">{{r.city}}</div>
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 15px; font-weight: 700">{{r.title}}</span><span style="font-size: 13px; color: #5E5A52">{{r.days}}</span><span style="font-size: 14px; font-weight: 700; color: #7E6230">[상품가]원~</span></div>
+</a>
+</sc-for>
+</div>
+</div>
+<div style="flex: 1 1 320px; min-width: 0; background: #14181F; color: #FFFFFF; padding: 32px">
+<div class="latin" style="font-size: 14px; color: #D9C39A">BEST 4</div>
+<h2 class="serif" style="margin: 6px 0 0; font-size: 24px; font-weight: 700">실시간 인기 여행</h2>
+<ol style="margin: 18px 0 0; padding: 0; list-style: none">
+<sc-for list="{{top}}" as="p" hint-placeholder-count="4">
+<li style="border-top: 1px solid #3A414D"><a href="ProductDetail.dc.html" style="display: flex; gap: 16px; align-items: center; padding: 16px 0; color: #FFFFFF"><span class="latin" style="font-size: 30px; color: #D9C39A; width: 28px">{{p.n}}</span><span style="display: flex; flex-direction: column; gap: 2px"><b style="font-size: 15px">{{p.t}}</b><span style="font-size: 13px; color: #A9AEB8">{{p.d}}</span></span></a></li>
+</sc-for>
+</ol>
+</div>
+</section>
+
+<section id="theme" style="max-width: 1240px; margin: 0 auto; padding: 80px 24px 24px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
+<sc-for list="{{themes}}" as="t" hint-placeholder-count="3">
+<a href="#consult" style="position: relative; min-height: 240px; background: {{t.bg}}; color: #FFFFFF; overflow: hidden; display: flex">
+<img src="{{t.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: #0E141B; opacity: 0.5"></div>
+<div style="position: relative; padding: 30px; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px">
+<span class="latin" style="font-size: 14px; color: #E9DCC0">{{t.en}}</span>
+<span class="serif" style="font-size: 26px; font-weight: 700">{{t.t}}</span>
+<span style="font-size: 14px; color: #E8E4DA">{{t.d}}</span>
+</div>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section id="about" style="margin-top: 80px; background: #EFEAE0">
+<div style="max-width: 1240px; margin: 0 auto; padding: 88px 24px; display: flex; flex-wrap: wrap; gap: 56px">
+<div style="flex: 1 1 440px; min-width: 0">
+<div class="latin" style="font-size: 15px; color: #7E6230">ABOUT US</div>
+<h2 class="serif sec-h" style="margin: 10px 0 0; font-size: 40px; font-weight: 700; line-height: 1.35">한 팀 한 팀,<br>직접 설계하는 여행사</h2>
+<p style="margin: 22px 0 0; font-size: 16px; line-height: 1.9; color: #3D3A34">상현투어는 [설립연도]년부터 지방공항 출발 해외여행과 기관·기업 단체 연수를 전문으로 운영해 왔습니다. 네임리스트 접수, 항공·호텔 수배, 출발 전 설명회, 현지 인솔까지 담당자가 처음부터 끝까지 책임집니다.</p>
+<div style="margin-top: 32px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<div><div class="serif" style="font-size: 32px; font-weight: 700; color: #7E6230">[00]년</div><div style="font-size: 14px; color: #5E5A52">여행 운영 경력</div></div>
+<div><div class="serif" style="font-size: 32px; font-weight: 700; color: #7E6230">[000]+</div><div style="font-size: 14px; color: #5E5A52">단체 행사 진행</div></div>
+<div><div class="serif" style="font-size: 32px; font-weight: 700; color: #7E6230">[0,000]+</div><div style="font-size: 14px; color: #5E5A52">누적 여행객</div></div>
+</div>
+</div>
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{values}}" as="v" hint-placeholder-count="3">
+<div style="background: #FFFFFF; padding: 24px 28px; display: flex; gap: 20px">
+<span class="latin" style="font-size: 30px; font-weight: 600; color: #7E6230">{{v.n}}</span>
+<div><div style="font-size: 18px; font-weight: 700">{{v.t}}</div><div style="margin-top: 6px; font-size: 15px; line-height: 1.7; color: #5E5A52">{{v.d}}</div></div>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="group" style="max-width: 1240px; margin: 0 auto; padding: 88px 24px 24px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px">
+<div style="background: #14181F; color: #FFFFFF; padding: 40px">
+<div class="latin" style="font-size: 14px; color: #D9C39A">GROUP &amp; INCENTIVE</div>
+<h2 class="serif" style="margin: 10px 0 0; font-size: 28px; font-weight: 700">단체·인센티브·연수</h2>
+<p style="margin: 14px 0 0; font-size: 16px; line-height: 1.8; color: #C9CCD3">학교·기관·기업·동호회 맞춤 일정과 견적.<br>네임리스트 관리부터 현지 수배까지 한 번에.</p>
+<a href="#consult" style="display: inline-block; margin-top: 26px; padding: 15px 26px; background: #D9C39A; color: #14181F; font-weight: 700">단체 견적 문의</a>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E6E1D6; padding: 40px">
+<div class="latin" style="font-size: 14px; color: #7E6230">BRIEFING</div>
+<h2 class="serif" style="margin: 10px 0 0; font-size: 28px; font-weight: 700">여행 설명회 일정</h2>
+<div style="margin-top: 18px; display: flex; flex-direction: column; font-size: 15px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 14px 0; border-bottom: 1px solid #E6E1D6"><span style="font-weight: 700">[설명회명]</span><span style="color: #5E5A52">[일시] · [장소]</span></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 14px 0; border-bottom: 1px solid #E6E1D6"><span style="font-weight: 700">[설명회명]</span><span style="color: #5E5A52">[일시] · [장소]</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="reviews" style="max-width: 1240px; margin: 0 auto; padding: 80px 24px 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
+<div><div class="latin" style="font-size: 15px; color: #7E6230">REVIEWS &amp; STORY</div>
+<h2 class="serif sec-h" style="margin: 8px 0 0; font-size: 36px; font-weight: 700">함께한 고객님들의 이야기</h2></div>
+<a href="#reviews" style="font-weight: 700; padding: 10px 0">후기 전체보기 · 후기 쓰기 →</a>
+</div>
+<div style="margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px">
+<sc-for list="{{reviews}}" as="r" hint-placeholder-count="3">
+<figure style="margin: 0; background: #FFFFFF; border: 1px solid #E6E1D6; padding: 30px; display: flex; flex-direction: column; gap: 14px">
+<span style="color: #7E6230; font-size: 18px; letter-spacing: 3px" role="img" aria-label="별점 5점">★★★★★</span>
+<blockquote style="margin: 0; font-size: 16px; line-height: 1.8; color: #3D3A34">[실제 고객 후기 내용을 넣어 주세요]</blockquote>
+<figcaption style="font-size: 14px; color: #5E5A52"><b style="color: #14181F">{{r.who}}</b> · {{r.trip}}</figcaption>
+</figure>
+</sc-for>
+</div>
+<div style="margin-top: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<div style="height: 170px; background: #262C36; color: #A9AEB8; display: flex; align-items: center; justify-content: center; font-size: 14px">[유튜브 여행 영상 1]</div>
+<div style="height: 170px; background: #262C36; color: #A9AEB8; display: flex; align-items: center; justify-content: center; font-size: 14px">[유튜브 여행 영상 2]</div>
+<div style="height: 170px; background: #262C36; color: #A9AEB8; display: flex; align-items: center; justify-content: center; font-size: 14px">[유튜브 여행 영상 3]</div>
+</div>
+</section>
+
+<section id="lookup" style="max-width: 1240px; margin: 0 auto; padding: 80px 24px 24px">
+<div style="background: #FFFFFF; border: 1px solid #E6E1D6; padding: 32px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center">
+<div style="flex: 1 1 260px"><h2 class="serif" style="margin: 0; font-size: 26px; font-weight: 700">예약 조회</h2><p style="margin: 8px 0 0; font-size: 15px; color: #5E5A52">예약자 이름과 연락처로 예약 내역을 확인하세요.</p></div>
+<form onSubmit="{{noSubmit}}" style="flex: 2 1 480px; display: flex; flex-wrap: wrap; gap: 10px">
+<label style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700">예약자명<input type="text" style="min-height: 48px; padding: 0 12px; border: 1px solid #CFC8B8"></label>
+<label style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700">연락처<input type="tel" style="min-height: 48px; padding: 0 12px; border: 1px solid #CFC8B8"></label>
+<button type="submit" style="align-self: flex-end; min-height: 50px; padding: 0 28px; border: 0; background: #14181F; color: #D9C39A; font-weight: 700; cursor: pointer">조회하기</button>
+</form>
+</div>
+</section>
+
+<section id="consult" style="margin-top: 80px; background: #14181F; color: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto; padding: 88px 24px; display: flex; flex-wrap: wrap; gap: 56px">
+<div style="flex: 1 1 400px; min-width: 0; min-height: 620px; background: #2C3E4A; display: flex; flex-direction: column; justify-content: space-between; padding: 32px; box-sizing: border-box">
+<span style="align-self: flex-start; font-size: 13px; color: #C9D3DA; border: 1px dashed #6F8796; padding: 6px 12px">[상담 사진 자리 · 세로형 · 담당자 또는 여행지]</span>
+<div>
+<div class="latin" style="font-size: 15px; color: #D9C39A">CONSULTATION</div>
+<h2 class="serif sec-h" style="margin: 10px 0 0; font-size: 40px; font-weight: 700; line-height: 1.35">여행 상담 신청</h2>
+<p style="margin: 14px 0 0; font-size: 16px; line-height: 1.8; color: #E3E7EA">원하시는 날짜와 시간에 담당자가 먼저 연락드립니다.</p>
+<div style="margin-top: 24px; display: flex; flex-direction: column; gap: 12px; font-size: 16px">
+<a href="tel:" style="color: #FFFFFF">전화 <b style="color: #D9C39A">[대표번호]</b></a>
+<span>카카오톡 채널 <b style="color: #D9C39A">[채널명]</b></span>
+<span style="color: #C9D3DA; font-size: 14px">평일 [운영시간] · 주말·공휴일 휴무</span>
+</div>
+</div>
+</div>
+<div style="flex: 1 1 520px; min-width: 0; background: #FFFFFF; color: #14181F; padding: 34px">
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 48px 0; text-align: center"><div class="serif" style="font-size: 26px; font-weight: 700">상담 신청이 접수되었습니다</div><p style="color: #5E5A52">희망하신 시간에 담당자가 연락드리겠습니다.</p><button type="button" onClick="{{reset}}" style="margin-top: 12px; min-height: 48px; padding: 0 24px; border: 1px solid #14181F; background: #FFFFFF; cursor: pointer">다시 작성</button></div>
+</sc-if>
+<sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}">
+<form onSubmit="{{submit}}" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">이름<input required type="text" style="min-height: 48px; padding: 0 12px; border: 1px solid #CFC8B8; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">연락처<input required type="tel" placeholder="010-0000-0000" style="min-height: 48px; padding: 0 12px; border: 1px solid #CFC8B8; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">희망 여행지<input type="text" placeholder="다낭, 방콕…" style="min-height: 48px; padding: 0 12px; border: 1px solid #CFC8B8; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">출발 공항<select style="min-height: 48px; padding: 0 12px; border: 1px solid #CFC8B8; background: #FFFFFF; font-weight: 400"><option>무안</option><option>청주</option><option>김해</option><option>대구</option><option>인천</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">상담 희망일<input type="date" style="min-height: 48px; padding: 0 12px; border: 1px solid #CFC8B8; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">상담 희망시간<select style="min-height: 48px; padding: 0 12px; border: 1px solid #CFC8B8; background: #FFFFFF; font-weight: 400"><option>오전 (9~12시)</option><option>오후 (13~15시)</option><option>오후 (15~18시)</option></select></label>
+<label style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">문의 내용<textarea rows="3" placeholder="인원, 단체 여부, 예산, 원하는 일정 등을 적어 주세요." style="padding: 12px; border: 1px solid #CFC8B8; font-weight: 400"></textarea></label>
+<label style="grid-column: 1 / -1; display: flex; gap: 10px; align-items: center; font-size: 14px; color: #3D3A34; min-height: 44px"><input required type="checkbox" style="width: 20px; height: 20px">개인정보 수집·이용에 동의합니다 (필수)</label>
+<button type="submit" style="grid-column: 1 / -1; min-height: 58px; border: 0; background: #14181F; color: #D9C39A; font-size: 17px; font-weight: 700; cursor: pointer">상담 예약하기</button>
+</form>
+</sc-if>
+</div>
+</div>
+</section>
+
+<footer style="background: #0C0F14; color: #A9AEB8">
+<div style="max-width: 1240px; margin: 0 auto; padding: 22px 24px 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; border-bottom: 1px solid #262C36">
+<nav aria-label="약관" style="display: flex; flex-wrap: wrap; gap: 4px"><a href="#about" style="padding: 10px 12px 18px 0; color: #FFFFFF">회사소개</a><a href="#top" style="padding: 10px 12px 18px; color: #A9AEB8">이용약관</a><a href="#top" style="padding: 10px 12px 18px; color: #A9AEB8">여행약관</a><a href="#top" style="padding: 10px 12px 18px; color: #D9C39A; font-weight: 700">개인정보처리방침</a></nav>
+<nav aria-label="SNS" style="display: flex; flex-wrap: wrap; gap: 4px"><a href="#top" style="padding: 10px 12px 18px; color: #A9AEB8">인스타그램</a><a href="#top" style="padding: 10px 12px 18px; color: #A9AEB8">유튜브</a><a href="#top" style="padding: 10px 12px 18px; color: #A9AEB8">네이버 블로그</a><a href="#top" style="padding: 10px 0 18px 12px; color: #A9AEB8">카카오톡 채널</a></nav>
+</div>
+<div style="max-width: 1240px; margin: 0 auto; padding: 32px 24px 56px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; font-size: 14px; line-height: 1.9">
+<div style="flex: 1 1 360px">
+<div class="serif" style="font-size: 22px; font-weight: 900; color: #FFFFFF">상현투어</div>
+<p style="margin: 10px 0 0">상호 상현투어 · 대표 [대표자명] · 사업자등록번호 [번호]<br>관광사업등록번호 [번호] · 통신판매업신고 [번호] · 영업보증보험 [보험사·금액]<br>주소 [회사주소] · 이메일 [이메일]</p>
+</div>
+<div style="flex: 0 1 280px"><div style="color: #FFFFFF; font-weight: 700">고객센터</div><div class="serif" style="font-size: 28px; color: #D9C39A">[대표번호]</div><div>평일 [운영시간]</div></div>
+</div>
+</footer>
+
+<nav class="qmenu" aria-label="퀵메뉴" style="position: fixed; right: 20px; bottom: 24px; flex-direction: column; background: #14181F; border: 1px solid #3A414D; z-index: 10">
+<a href="#lookup" style="min-height: 56px; width: 76px; display: flex; align-items: center; justify-content: center; color: #FFFFFF; font-size: 13px; font-weight: 700">예약조회</a>
+<a href="#consult" style="min-height: 56px; width: 76px; display: flex; align-items: center; justify-content: center; color: #FFFFFF; font-size: 13px; font-weight: 700; border-top: 1px solid #3A414D">카톡상담</a>
+<a href="#consult" style="min-height: 56px; width: 76px; display: flex; align-items: center; justify-content: center; background: #D9C39A; color: #14181F; font-size: 13px; font-weight: 700">상담예약</a>
+<a href="#top" style="min-height: 44px; width: 76px; display: flex; align-items: center; justify-content: center; color: #A9AEB8; font-size: 12px">TOP ↑</a>
+</nav>
+
+<nav class="mbar" aria-label="빠른 상담" style="position: sticky; bottom: 0; background: #14181F; border-top: 1px solid #3A414D">
+<a href="tel:" style="flex: 1; min-height: 60px; display: flex; align-items: center; justify-content: center; color: #FFFFFF; font-weight: 700">전화</a>
+<a href="#consult" style="flex: 1; min-height: 60px; display: flex; align-items: center; justify-content: center; color: #FFFFFF; font-weight: 700; border-left: 1px solid #3A414D">카톡 상담</a>
+<a href="#lookup" style="flex: 1; min-height: 60px; display: flex; align-items: center; justify-content: center; color: #FFFFFF; font-weight: 700; border-left: 1px solid #3A414D">예약조회</a>
+<a href="#consult" style="flex: 1; min-height: 60px; display: flex; align-items: center; justify-content: center; background: #D9C39A; color: #14181F; font-weight: 700">상담 신청</a>
+</nav>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":9800}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { dep: 'muan', month: 0, sent: false, playing: true }; }
+  renderVals() {
+    const IMG = { danang: '/_blob/d5fa25c9cc4ae90d79e148a6c800391e', pattaya: '/_blob/8ffd94f2064cbc2b428a9f669d890323', laos: '/_blob/973f091f9b3607aacaefe76a769723e2', halong: '/_blob/40b419b918bc852af2efbb257cdab09a', vungtau: '/_blob/9c4701401bab2478da4553cedd6ffedb', golf: '/_blob/5d35ef228b87ebe79296efeff02f5e60', watarun: '/_blob/49f853c89f9791e484377dc5ee161fca' };
+    const ok ='padding: 4px 10px; font-size: 12px; font-weight: 700; background: #E5EEE7; color: #24553A';
+    const few = 'padding: 4px 10px; font-size: 12px; font-weight: 700; background: #F6E7D2; color: #7A4A12';
+    const done = 'padding: 4px 10px; font-size: 12px; font-weight: 700; background: #ECEAE5; color: #5E5A52';
+    const st = { ok: ['예약가능', ok], few: ['잔여 [0]석', few], done: ['예약마감', done] };
+    const data = {
+      muan: { label: '무안출발', items: [['다낭','다낭 고품격 노팁/노옵션','3박 5일','#2C5A70'],['나트랑','호핑+사막+머드온천','3박 5일','#3C6650'],['방콕·파타야','방콕·파타야 고품격','4박 6일','#5E4470'],['라오스','비엔티엔·방비엥','3박 5일','#2A6468']] },
+      cj: { label: '청주출발', items: [['오사카','오사카 핵심','2박 3일','#7E3D33'],['장가계','장가계 고품격','4박 5일','#4A5A35'],['연길','백두산','4박 5일','#3F5530'],['타이베이','시내+근교','3박 4일','#7A3447']] },
+      gh: { label: '김해출발', items: [['후쿠오카','후쿠오카·유후인','2박 3일','#474C80'],['다낭','다낭 리조트','3박 5일','#2C5A70'],['보홀','보홀 휴양','3박 5일','#2A6468'],['몽골','울란바토르·테를지','4박 5일','#6E5624']] },
+      dg: { label: '대구출발', items: [['다낭','다낭·바나힐','3박 5일','#2C5A70'],['나트랑','나트랑 휴양','3박 5일','#3C6650'],['오사카','오사카·교토','2박 3일','#7E3D33'],['타이베이','타이베이 실속','3박 4일','#7A3447']] }
+    };
+    const tabBase = 'min-height: 46px; padding: 0 22px; font-size: 15px; font-weight: 700; cursor: pointer; ';
+    const on = 'background: #14181F; color: #D9C39A; border: 1px solid #14181F';
+    const off = 'background: #FFFFFF; color: #14181F; border: 1px solid #CFC8B8';
+    const dep = this.state.dep;
+    const tabs = Object.keys(data).map((k) => ({ label: data[k].label, on: k === dep ? 'true' : 'false', style: tabBase + (k === dep ? on : off), pick: () => this.setState({ dep: k }) }));
+    const monthNames = ['2026년 12월', '2027년 1월', '2027년 2월', '2027년 3월'];
+    const sched = [
+      [['12.13 (일)','12.17 (목)','[요금]','done'],['12.20 (일)','12.24 (목)','[요금]','few'],['12.27 (일)','12.31 (목)','[요금]','ok']],
+      [['01.03 (일)','01.07 (목)','[요금]','ok'],['01.10 (일)','01.14 (목)','[요금]','ok'],['01.17 (일)','01.21 (목)','[요금]','few'],['01.24 (일)','01.28 (목)','[요금]','ok']],
+      [['02.07 (일)','02.11 (목)','[요금]','ok'],['02.14 (일)','02.18 (목)','[요금]','ok']],
+      [['03.07 (일)','03.11 (목)','[요금]','ok'],['03.14 (일)','03.18 (목)','[요금]','ok']]
+    ];
+    const m = this.state.month;
+    const months = monthNames.map((label, i) => ({ label, on: i === m ? 'true' : 'false', style: tabBase + (i === m ? on : off), pick: () => this.setState({ month: i }) }));
+    const rows = sched[m].map((r) => ({ out: r[0], back: r[1], price: r[2], status: st[r[3]][0], stStyle: st[r[3]][1] }));
+    return {
+      trust: [
+        { t: '관광사업자 등록', d: '등록번호 [번호]' },
+        { t: '영업보증보험 가입', d: '[보험사] 가입' },
+        { t: '여행자보험 포함', d: '전 상품 기본 가입' },
+        { t: '지방공항 출발 전문', d: '무안·청주·김해·대구' }
+      ],
+      deals: [
+        { dep: '무안출발 · 3박 5일', title: '다낭 고품격 노팁·노옵션 특가', date: '[출발일]', air: '[항공사]', price: '[특가]', status: '예약가능', stStyle: ok },
+        { dep: '청주출발 · 4박 5일', title: '장가계 고품격 특가', date: '[출발일]', air: '[항공사]', price: '[특가]', status: '잔여 [0]석', stStyle: few }
+      ],
+      notices: [
+        { t: '[공지] 설 연휴 출발 상품 안내', d: '[날짜]' },
+        { t: '[공지] 공항 수송 운영 안내', d: '[날짜]' },
+        { t: '[공지] 여권 유효기간 확인 안내', d: '[날짜]' },
+        { t: '[공지] 단체 연수 견적 접수 안내', d: '[날짜]' }
+      ],
+      products: [
+        { city: '다낭', dep: '무안출발', days: '3박 5일', title: '다낭 고품격 노팁·노옵션', note: 'QH 뱀부항공 · 나로드 호텔', badge: '노팁·노옵션', bg: '#2C5A70', price: '1,199,000', img: IMG.danang, alt: '다낭 바나힐 골든브릿지' },
+        { city: '방콕·파타야', dep: '무안출발', days: '4박 6일', title: '방콕·파타야 고품격', note: '7C 제주항공 · 파타야 5성 3박', badge: '고품격', bg: '#5E4470', price: '1,439,000', img: IMG.watarun, alt: '방콕 왓아룬 사원' },
+        { city: '라오스', dep: '무안출발', days: '3박 5일', title: '블루라군·카약킹 고품격', note: 'QV 라오항공 · 5성 호텔', badge: '고품격', bg: '#2A6468', price: '1,249,000', img: IMG.laos, alt: '방비엥 블루라군' },
+        { city: '나트랑', dep: '무안출발', days: '3박 5일', title: '호핑투어 + 사막투어 + 머드온천', note: '5성 호텔 또는 동급', badge: '호핑+사막', bg: '#3C6650', price: '[상품가]', img: '', alt: '' },
+        { city: '하노이·하롱', dep: '출발지 [공항]', days: '3박 5일', title: '하노이·하롱베이 리피터', note: '[항공사] · [호텔]', badge: '리피터', bg: '#4A5A35', price: '[상품가]', img: IMG.halong, alt: '하롱베이 유람선' },
+        { city: '호치민·붕따우', dep: '출발지 [공항]', days: '3박 5일', title: '미토·구찌·붕따우 + 마사지', note: '[항공사] · [호텔]', badge: '마사지 포함', bg: '#6E5624', price: '[상품가]', img: IMG.vungtau, alt: '붕따우 해변' }
+      ].map((c) => Object.assign(c, { hasImg: !!c.img })),
+      months, rows, tabs,
+      region: data[dep].items.map((x) => ({ city: x[0], title: x[1], days: x[2], bg: x[3] })),
+      top: [
+        { n: '1', t: '[인기 상품명]', d: '[출발일] · [기간] · [최저가]원~' },
+        { n: '2', t: '[인기 상품명]', d: '[출발일] · [기간] · [최저가]원~' },
+        { n: '3', t: '[인기 상품명]', d: '[출발일] · [기간] · [최저가]원~' },
+        { n: '4', t: '[인기 상품명]', d: '[출발일] · [기간] · [최저가]원~' }
+      ],
+      themes: [
+        { en: 'CRUISE', t: '크루즈 여행', d: '[크루즈 상품 안내]', bg: '#2C5A70', img: IMG.halong },
+        { en: 'GOLF', t: '골프 여행', d: '[골프 상품 안내]', bg: '#3C6650', img: IMG.golf },
+        { en: 'PRIVATE', t: '단독·프리미엄 여행', d: '가족·소규모 맞춤 일정 문의', bg: '#5E4470', img: IMG.pattaya }
+      ],
+      values: [
+        { n: '01', t: '노팁·노옵션 원칙', d: '현지에서 추가 비용 걱정 없이 일정에만 집중하실 수 있게 구성합니다.' },
+        { n: '02', t: '담당자 1:1 전담', d: '상담부터 귀국까지 한 명의 담당자가 책임지고 안내합니다.' },
+        { n: '03', t: '출발 전 설명회', d: '일정·준비물·현지 정보를 설명회와 안내 자료로 미리 전해 드립니다.' }
+      ],
+      reviews: [
+        { who: '[고객명] 님', trip: '[여행 상품명]' },
+        { who: '[고객명] 님', trip: '[여행 상품명]' },
+        { who: '[단체명]', trip: '[연수·단체 여행명]' }
+      ],
+      playing: this.state.playing,
+      paused: !this.state.playing,
+      videoLabel: this.state.playing ? '영상 일시정지' : '영상 재생',
+      toggleVideo: () => this.setState({ playing: !this.state.playing }),
+      stories: [
+        { no: '01', city: '다낭', copy: '미케 비치의 아침과 바나힐의 구름 위 산책. 노팁·노옵션으로 일정에만 집중하는 3박 5일.', meta: '무안출발 · 3박 5일 · 1,199,000원~', bg: '#1E2A33', photo: '#2C5A70', img: IMG.danang, alt: '다낭 바나힐 골든브릿지' },
+        { no: '02', city: '방콕·파타야', copy: '왕궁과 짜오프라야 강, 그리고 파타야 5성 리조트에서의 3박. 도시와 휴양을 한 번에.', meta: '무안출발 · 4박 6일 · 1,439,000원~', bg: '#221E2A', photo: '#5E4470', img: IMG.pattaya, alt: '파타야 해변' },
+        { no: '03', city: '라오스', copy: '방비엥 블루라군과 카약킹, 느리게 흐르는 메콩강. 자연 속 고품격 일정.', meta: '무안출발 · 3박 5일 · 1,249,000원~', bg: '#1B2828', photo: '#2A6468', img: IMG.laos, alt: '방비엥 블루라군' },
+        { no: '04', city: '골프·프리미엄', copy: '[골프 여행 소개 문구] 라운딩부터 숙소, 이동까지 상현투어가 맞춤으로 준비합니다.', meta: '[출발지] · [기간] · [상품가]원~', bg: '#1F2A20', photo: '#3C6650', img: IMG.golf, alt: '골프장 전경' }
+      ],
+      sent: this.state.sent,
+      notSent: !this.state.sent,
+      noSubmit: (e) => e.preventDefault(),
+      submit: (e) => { e.preventDefault(); this.setState({ sent: true }); },
+      reset: () => this.setState({ sent: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

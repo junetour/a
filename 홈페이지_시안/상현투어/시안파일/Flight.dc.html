@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>항공권 검색</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700;900&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF8F3}
+a{color:#14181F;text-decoration:none}a:hover{color:#7E6230}
+.serif{font-family:'Noto Serif KR',serif}
+.latin{font-family:'Cormorant Garamond',serif;letter-spacing:3px}
+input,select,button{font:inherit}
+</style>
+</helmet>
+<div style="font-family: 'Noto Sans KR', system-ui, sans-serif; color: #14181F; background: #FAF8F3; min-height: 100vh">
+
+<header style="background: #14181F; color: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; min-height: 76px">
+<a href="Main.dc.html" style="display: flex; flex-direction: column; color: #FFFFFF"><span class="serif" style="font-size: 24px; font-weight: 900; letter-spacing: 2px">상현투어</span><span class="latin" style="font-size: 11px; color: #D9C39A">SANGHYUN TOUR</span></a>
+<nav aria-label="주 메뉴" style="display: flex; flex-wrap: wrap; gap: 2px; font-size: 15px"><a href="Main.dc.html" style="padding: 12px; color: #E8E4DA">패키지</a><a href="Flight.dc.html" style="padding: 12px; color: #D9C39A; font-weight: 700">항공권</a><a href="Main.dc.html" style="padding: 12px; color: #E8E4DA">단체·연수</a><a href="Main.dc.html" style="padding: 12px; color: #E8E4DA">예약조회</a></nav>
+<a href="tel:" style="padding: 12px 0; color: #FFFFFF; font-weight: 700; font-size: 14px">항공 상담 [대표번호]</a>
+</div>
+</header>
+
+<section style="background: #14181F; color: #FFFFFF; padding-bottom: 40px">
+<div style="max-width: 1240px; margin: 0 auto; padding: 36px 24px 0">
+<div class="latin" style="font-size: 15px; color: #D9C39A">AIR TICKET</div>
+<h1 class="serif" style="margin: 8px 0 0; font-size: 40px; font-weight: 700">항공권 검색</h1>
+<p style="margin: 10px 0 0; font-size: 16px; color: #C9CCD3">무안·청주·김해·대구 지방공항 출발 항공권을 한 번에 찾아보세요.</p>
+
+<div style="margin-top: 28px; background: #FFFFFF; color: #14181F; padding: 26px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+<div role="tablist" aria-label="여정 유형" style="display: flex; border: 1px solid #14181F">
+<sc-for list="{{tripTabs}}" as="t" hint-placeholder-count="3">
+<button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 18px; font-size: 15px">
+<label style="display: flex; align-items: center; gap: 8px; min-height: 44px"><input type="checkbox" style="width: 20px; height: 20px">직항만</label>
+<label style="display: flex; align-items: center; gap: 8px; min-height: 44px"><input type="checkbox" style="width: 20px; height: 20px">무료수하물 포함</label>
+</div>
+</div>
+
+<div style="margin-top: 18px; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{legs}}" as="l" hint-placeholder-count="1">
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch">
+<button type="button" onClick="{{l.openFrom}}" style="flex: 1 1 200px; min-height: 72px; padding: 10px 16px; border: 1px solid #CFC8B8; background: #FFFFFF; text-align: left; cursor: pointer"><span style="display: block; font-size: 12px; color: #5E5A52; font-weight: 700">출발지</span><span style="font-size: 20px; font-weight: 700">{{l.from}}</span></button>
+<button type="button" onClick="{{l.swap}}" aria-label="출발지와 도착지 바꾸기" style="flex: 0 0 48px; min-height: 48px; border: 1px solid #CFC8B8; background: #FAF8F3; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14181F" stroke-width="2" aria-hidden="true"><path d="M7 7h13l-3-3M17 17H4l3 3"/></svg></button>
+<button type="button" onClick="{{l.openTo}}" style="flex: 1 1 200px; min-height: 72px; padding: 10px 16px; border: 1px solid #CFC8B8; background: #FFFFFF; text-align: left; cursor: pointer"><span style="display: block; font-size: 12px; color: #5E5A52; font-weight: 700">도착지</span><span style="font-size: 20px; font-weight: 700">{{l.to}}</span></button>
+<label style="flex: 1 1 170px; display: flex; flex-direction: column; justify-content: center; padding: 10px 16px; border: 1px solid #CFC8B8; font-size: 12px; color: #5E5A52; font-weight: 700">{{l.dateLabel}}<input type="date" style="border: 0; font-size: 17px; font-weight: 700; color: #14181F; min-height: 30px; min-width: 0"></label>
+<sc-if value="{{l.showReturn}}" hint-placeholder-val="{{ true }}">
+<label style="flex: 1 1 170px; display: flex; flex-direction: column; justify-content: center; padding: 10px 16px; border: 1px solid #CFC8B8; font-size: 12px; color: #5E5A52; font-weight: 700">오는 날<input type="date" style="border: 0; font-size: 17px; font-weight: 700; color: #14181F; min-height: 30px; min-width: 0"></label>
+</sc-if>
+<sc-if value="{{l.removable}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{l.remove}}" style="flex: 0 0 auto; min-height: 48px; padding: 0 16px; border: 1px solid #CFC8B8; background: #FFFFFF; cursor: pointer">삭제</button>
+</sc-if>
+</div>
+</sc-for>
+</div>
+
+<sc-if value="{{picker}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 12px; border: 1px solid #14181F; padding: 20px; background: #FFFFFF">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><b style="font-size: 16px">{{pickerTitle}} 선택</b><button type="button" onClick="{{closePicker}}" style="min-height: 44px; padding: 0 16px; border: 1px solid #CFC8B8; background: #FFFFFF; cursor: pointer">닫기</button></div>
+<div role="tablist" aria-label="지역" style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{regionTabs}}" as="r" hint-placeholder-count="6">
+<button type="button" role="tab" aria-selected="{{r.on}}" onClick="{{r.pick}}" style="{{r.style}}">{{r.label}}</button>
+</sc-for>
+</div>
+<div style="margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 6px">
+<sc-for list="{{cities}}" as="c" hint-placeholder-count="12">
+<button type="button" onClick="{{c.pick}}" style="{{c.style}}">{{c.name}}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<div style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch">
+<sc-if value="{{multi}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{addLeg}}" style="min-height: 56px; padding: 0 20px; border: 1px dashed #7E6230; background: #FFFFFF; color: #7E6230; font-weight: 700; cursor: pointer">+ 여정 추가</button>
+</sc-if>
+<button type="button" onClick="{{togglePax}}" style="flex: 1 1 280px; min-height: 56px; padding: 0 16px; border: 1px solid #CFC8B8; background: #FFFFFF; text-align: left; cursor: pointer"><span style="font-size: 12px; color: #5E5A52; font-weight: 700">인원 · 좌석등급 </span><b style="font-size: 16px">{{paxSummary}}</b></button>
+<button type="button" onClick="{{search}}" style="flex: 0 0 200px; min-height: 56px; border: 0; background: #14181F; color: #D9C39A; font-size: 18px; font-weight: 700; cursor: pointer">항공권 검색</button>
+</div>
+
+<sc-if value="{{paxOpen}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 10px; border: 1px solid #14181F; padding: 20px; display: flex; flex-wrap: wrap; gap: 28px">
+<div style="flex: 1 1 320px">
+<sc-for list="{{pax}}" as="p" hint-placeholder-count="3">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid #EFEBE2">
+<div><div style="font-weight: 700">{{p.label}}</div><div style="font-size: 13px; color: #5E5A52">{{p.rule}}</div></div>
+<div style="display: flex; align-items: center; border: 1px solid #CFC8B8"><button type="button" aria-label="{{p.minusLabel}}" onClick="{{p.minus}}" style="width: 44px; height: 44px; border: 0; background: #FFFFFF; font-size: 20px; cursor: pointer">−</button><span style="width: 32px; text-align: center; font-weight: 700">{{p.n}}</span><button type="button" aria-label="{{p.plusLabel}}" onClick="{{p.plus}}" style="width: 44px; height: 44px; border: 0; background: #FFFFFF; font-size: 20px; cursor: pointer">+</button></div>
+</div>
+</sc-for>
+</div>
+<div style="flex: 1 1 260px">
+<div style="font-weight: 700">좌석 등급</div>
+<div style="margin-top: 10px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{seats}}" as="s" hint-placeholder-count="4">
+<button type="button" onClick="{{s.pick}}" style="{{s.style}}">{{s.label}}</button>
+</sc-for>
+</div>
+<p style="margin: 12px 0 0; font-size: 13px; line-height: 1.6; color: #5E5A52">유아는 보호자 동반이 필요하며, 성인과 소아는 같은 좌석 등급으로 예약됩니다.</p>
+<button type="button" onClick="{{togglePax}}" style="margin-top: 12px; min-height: 48px; width: 100%; border: 0; background: #14181F; color: #D9C39A; font-weight: 700; cursor: pointer">선택 완료</button>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+</section>
+
+<sc-if value="{{searched}}" hint-placeholder-val="{{ false }}">
+<section style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 0; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<aside aria-label="검색 필터" style="flex: 1 1 240px; background: #FFFFFF; border: 1px solid #E6E1D6; padding: 22px; display: flex; flex-direction: column; gap: 16px; font-size: 15px">
+<b style="font-size: 17px">필터</b>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 14px">선호 항공사<select style="min-height: 44px; padding: 0 10px; border: 1px solid #CFC8B8; background: #FFFFFF; font-weight: 400"><option>전체</option><option>[항공사]</option></select></label>
+<fieldset style="border: 0; margin: 0; padding: 0"><legend style="font-weight: 700; font-size: 14px">좌석 상태</legend><label style="display: flex; gap: 8px; align-items: center; min-height: 40px"><input type="radio" name="seat" checked>전체</label><label style="display: flex; gap: 8px; align-items: center; min-height: 40px"><input type="radio" name="seat">확정</label><label style="display: flex; gap: 8px; align-items: center; min-height: 40px"><input type="radio" name="seat">대기</label></fieldset>
+<fieldset style="border: 0; margin: 0; padding: 0"><legend style="font-weight: 700; font-size: 14px">직항 여부</legend><label style="display: flex; gap: 8px; align-items: center; min-height: 40px"><input type="radio" name="via" checked>전체</label><label style="display: flex; gap: 8px; align-items: center; min-height: 40px"><input type="radio" name="via">직항</label><label style="display: flex; gap: 8px; align-items: center; min-height: 40px"><input type="radio" name="via">1회 경유</label><label style="display: flex; gap: 8px; align-items: center; min-height: 40px"><input type="radio" name="via">2회 이상 경유</label></fieldset>
+</aside>
+<div style="flex: 999 1 640px; min-width: 0">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px"><b style="font-size: 18px">{{resultTitle}}</b><select aria-label="정렬" style="min-height: 44px; padding: 0 10px; border: 1px solid #CFC8B8; background: #FFFFFF"><option>낮은 요금순</option><option>출발 시간순</option><option>소요 시간순</option></select></div>
+<div style="margin-top: 12px; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{results}}" as="r" hint-placeholder-count="3">
+<div style="background: #FFFFFF; border: 1px solid #E6E1D6; padding: 18px 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px">
+<div style="flex: 0 0 120px; font-weight: 700">[항공사]<div style="font-size: 13px; color: #5E5A52; font-weight: 400">{{r.tag}}</div></div>
+<div style="flex: 1 1 260px; display: flex; align-items: center; gap: 14px"><div><b style="font-size: 20px">[00:00]</b><div style="font-size: 13px; color: #5E5A52">{{r.from}}</div></div><div style="flex: 1; border-top: 1px solid #CFC8B8; text-align: center; font-size: 12px; color: #5E5A52; padding-top: 4px">[소요시간] · {{r.via}}</div><div><b style="font-size: 20px">[00:00]</b><div style="font-size: 13px; color: #5E5A52">{{r.to}}</div></div></div>
+<div style="flex: 0 0 auto; text-align: right"><b style="font-size: 22px; color: #7E6230">[요금]원</b><div style="font-size: 12px; color: #5E5A52">성인 1인 · 세금 포함</div></div>
+<a href="Main.dc.html" style="flex: 0 0 auto; min-height: 48px; padding: 0 20px; display: inline-flex; align-items: center; background: #14181F; color: #D9C39A; font-weight: 700">예약 문의</a>
+</div>
+</sc-for>
+</div>
+<p style="margin: 12px 0 0; font-size: 13px; color: #5E5A52">※ 시안 화면입니다. 실제 요금과 좌석은 항공 예약 시스템을 연결한 뒤 표시됩니다.</p>
+</div>
+</section>
+</sc-if>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 64px 24px 0">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
+<div><div class="latin" style="font-size: 15px; color: #7E6230">SPECIAL FARE</div><h2 class="serif" style="margin: 6px 0 0; font-size: 32px; font-weight: 700">지방공항 출발 특가 항공</h2></div>
+<div role="tablist" aria-label="특가 종류" style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{dealTabs}}" as="t" hint-placeholder-count="3">
+<button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
+</sc-for>
+</div>
+</div>
+<div style="margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px">
+<sc-for list="{{deals}}" as="d" hint-placeholder-count="4">
+<a href="Flight.dc.html" style="display: flex; flex-direction: column; gap: 8px; background: #FFFFFF; border: 1px solid #E6E1D6; padding: 22px; color: #14181F">
+<span style="align-self: flex-start; padding: 4px 10px; background: #14181F; color: #D9C39A; font-size: 12px; font-weight: 700">{{d.tag}}</span>
+<span style="font-size: 20px; font-weight: 700">{{d.route}}</span>
+<span style="font-size: 14px; color: #5E5A52">[항공사] · {{d.trip}}</span>
+<span style="font-size: 13px; color: #5E5A52">판매기간 [기간]</span>
+<span style="margin-top: 6px; font-size: 22px; font-weight: 700; color: #7E6230">[요금]<span style="font-size: 14px; color: #14181F; font-weight: 500">원~</span></span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 64px 24px 80px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px">
+<div style="background: #FFFFFF; border: 1px solid #E6E1D6; padding: 30px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 class="serif" style="margin: 0; font-size: 24px; font-weight: 700">항공 공지사항</h2><a href="Flight.dc.html" style="font-size: 14px; padding: 8px 0">더보기 +</a></div>
+<ul style="margin: 14px 0 0; padding: 0; list-style: none; border-top: 2px solid #14181F">
+<li style="display: flex; justify-content: space-between; gap: 10px; padding: 13px 0; border-bottom: 1px solid #E6E1D6; font-size: 15px"><span>[월] 국제선 유류할증료 안내</span><span style="color: #5E5A52; font-size: 13px">[날짜]</span></li>
+<li style="display: flex; justify-content: space-between; gap: 10px; padding: 13px 0; border-bottom: 1px solid #E6E1D6; font-size: 15px"><span>보조배터리 기내 반입 기준 안내</span><span style="color: #5E5A52; font-size: 13px">[날짜]</span></li>
+<li style="display: flex; justify-content: space-between; gap: 10px; padding: 13px 0; border-bottom: 1px solid #E6E1D6; font-size: 15px"><span>항공권 변경·환불 업무시간 안내</span><span style="color: #5E5A52; font-size: 13px">[날짜]</span></li>
+</ul>
+</div>
+<div style="background: #14181F; color: #FFFFFF; padding: 30px">
+<h2 class="serif" style="margin: 0; font-size: 24px; font-weight: 700">항공 상담 안내</h2>
+<div class="serif" style="margin-top: 14px; font-size: 30px; color: #D9C39A">[항공 상담 번호]</div>
+<p style="margin: 10px 0 0; font-size: 15px; line-height: 1.8; color: #C9CCD3">평일 [운영시간] · 주말·공휴일 휴무<br>항공권 변경·환불은 평일 [마감시간]까지 접수됩니다.<br>단체 항공(10명 이상)은 별도 견적으로 안내드립니다.</p>
+<a href="Main.dc.html" style="display: inline-block; margin-top: 20px; padding: 14px 24px; background: #D9C39A; color: #14181F; font-weight: 700">단체 항공 견적 문의</a>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2300}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { trip: 'rt', legs: [{ from: '무안', to: '다낭' }], picker: null, region: '국내', paxOpen: false, a: 1, c: 0, i: 0, seat: '일반석', searched: false, deal: 0 };
+  }
+  renderVals() {
+    const s = this.state;
+    const cityMap = {
+      '국내': ['무안', '청주', '김해(부산)', '대구', '광주', '인천', '김포', '제주', '군산', '여수', '울산', '양양'],
+      '동남아': ['다낭', '나트랑', '하노이', '호치민', '푸꾸옥', '방콕', '치앙마이', '비엔티엔', '세부', '보홀', '발리', '타이베이'],
+      '일본': ['오사카', '후쿠오카', '도쿄(나리타)', '도쿄(하네다)', '삿포로', '오키나와', '나고야', '가고시마'],
+      '중국': ['장가계', '연길', '샤먼(하문)', '상해', '북경', '청도', '홍콩', '마카오'],
+      '대양주·괌': ['괌', '사이판', '시드니', '오클랜드'],
+      '몽골·기타': ['울란바토르', '알마티', '타슈켄트']
+    };
+    const pill = 'min-height: 44px; padding: 0 16px; font-size: 14px; font-weight: 700; cursor: pointer; ';
+    const on = 'background: #14181F; color: #D9C39A; border: 1px solid #14181F';
+    const off = 'background: #FFFFFF; color: #14181F; border: 1px solid #CFC8B8';
+    const setLegs = (legs) => this.setState({ legs });
+    const trips = [['rt', '왕복'], ['ow', '편도'], ['mc', '다구간']];
+    const tripTabs = trips.map((t) => ({ label: t[1], on: s.trip === t[0] ? 'true' : 'false', style: 'min-height: 46px; padding: 0 22px; border: 0; font-size: 15px; font-weight: 700; cursor: pointer; ' + (s.trip === t[0] ? 'background: #14181F; color: #D9C39A' : 'background: #FFFFFF; color: #14181F'), pick: () => this.setState({ trip: t[0], legs: t[0] === 'mc' ? [s.legs[0], { from: s.legs[0].to, to: '선택' }] : [s.legs[0]] }) }));
+    const legs = s.legs.map((l, k) => ({
+      from: l.from, to: l.to,
+      dateLabel: s.trip === 'rt' ? '가는 날' : (s.trip === 'mc' ? '여정 ' + (k + 1) + ' 날짜' : '출발일'),
+      showReturn: s.trip === 'rt',
+      removable: s.trip === 'mc' && k > 1,
+      openFrom: () => this.setState({ picker: { leg: k, side: 'from' } }),
+      openTo: () => this.setState({ picker: { leg: k, side: 'to' } }),
+      swap: () => setLegs(s.legs.map((x, j) => j === k ? { from: x.to, to: x.from } : x)),
+      remove: () => setLegs(s.legs.filter((x, j) => j !== k))
+    }));
+    const p = s.picker;
+    const regionTabs = Object.keys(cityMap).map((r) => ({ label: r, on: r === s.region ? 'true' : 'false', style: pill + (r === s.region ? on : off), pick: () => this.setState({ region: r }) }));
+    const cur = p ? s.legs[p.leg][p.side] : '';
+    const cities = cityMap[s.region].map((name) => ({
+      name, style: 'min-height: 44px; font-size: 15px; cursor: pointer; ' + (name === cur ? 'background: #F3EBDC; border: 1px solid #7E6230; font-weight: 700' : 'background: #FAF8F3; border: 1px solid #E6E1D6'),
+      pick: () => { if (!p) return; setLegs(s.legs.map((x, j) => j === p.leg ? Object.assign({}, x, { [p.side]: name }) : x)); this.setState({ picker: null }); }
+    }));
+    const mk = (key, label, rule, min) => ({ label, rule, n: s[key], minusLabel: label + ' 1명 빼기', plusLabel: label + ' 1명 더하기', minus: () => this.setState({ [key]: Math.max(min, s[key] - 1) }), plus: () => this.setState({ [key]: Math.min(9, s[key] + 1) }) });
+    const seats = ['일반석', '프리미엄 일반석', '비즈니스석', '일등석'].map((label) => ({ label, style: pill + (label === s.seat ? on : off), pick: () => this.setState({ seat: label }) }));
+    let paxSummary = s.seat + ' · 성인 ' + s.a;
+    if (s.c) paxSummary += ' · 소아 ' + s.c;
+    if (s.i) paxSummary += ' · 유아 ' + s.i;
+    const l0 = s.legs[0];
+    const dealNames = ['이번 주 특가', '땡처리 항공', '연말·연휴 특가'];
+    const dealTabs = dealNames.map((label, k) => ({ label, on: k === s.deal ? 'true' : 'false', style: pill + (k === s.deal ? on : off), pick: () => this.setState({ deal: k }) }));
+    const dealSets = [
+      [['무안 → 다낭', '왕복'], ['무안 → 방콕', '왕복'], ['청주 → 오사카', '왕복'], ['대구 → 나트랑', '왕복']],
+      [['무안 → 비엔티엔', '편도 · 출발 임박'], ['김해 → 후쿠오카', '편도 · 출발 임박'], ['청주 → 연길', '왕복 · 선착순'], ['대구 → 타이베이', '왕복 · 선착순']],
+      [['무안 → 다낭', '설 연휴 왕복'], ['청주 → 장가계', '설 연휴 왕복'], ['김해 → 세부', '연말 왕복'], ['대구 → 다낭', '연말 왕복']]
+    ];
+    return {
+      tripTabs, legs, multi: s.trip === 'mc',
+      addLeg: () => setLegs(s.legs.concat([{ from: s.legs[s.legs.length - 1].to, to: '선택' }])),
+      picker: !!p, pickerTitle: p ? (p.side === 'from' ? '출발지' : '도착지') : '',
+      closePicker: () => this.setState({ picker: null }),
+      regionTabs, cities,
+      paxOpen: s.paxOpen, togglePax: () => this.setState({ paxOpen: !s.paxOpen }),
+      pax: [mk('a', '성인', '국제선 만 12세 이상', 1), mk('c', '소아', '만 2세 ~ 12세 미만', 0), mk('i', '유아', '만 2세 미만 · 좌석 없음', 0)],
+      seats, paxSummary,
+      search: () => this.setState({ searched: true, picker: null, paxOpen: false }),
+      searched: s.searched,
+      resultTitle: l0.from + ' → ' + l0.to + ' 검색 결과 (시안)',
+      results: [
+        { tag: '직항 · 확정', from: l0.from, to: l0.to, via: '직항' },
+        { tag: '직항 · 대기', from: l0.from, to: l0.to, via: '직항' },
+        { tag: '1회 경유', from: l0.from, to: l0.to, via: '1회 경유' }
+      ],
+      dealTabs,
+      deals: dealSets[s.deal].map((d, k) => ({ route: d[0], trip: d[1], tag: dealNames[s.deal] }))
+    };
+  }
+}
+</script>
+</body>
+</html>
