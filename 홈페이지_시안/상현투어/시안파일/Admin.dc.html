@@ -49,7 +49,7 @@ input,select,textarea,button{font:inherit}
 
 <main style="flex: 999 1 720px; min-width: 0; padding: 28px 32px 60px; box-sizing: border-box">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
-<div><div style="font-size: 13px; color: #5E5A52">관리자 › {{title}}</div><h1 style="margin: 4px 0 0; font-size: 26px; font-weight: 700">{{title}}</h1></div>
+<div><sc-if value="{{hasBack}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{back}}" style="min-height: 40px; margin-bottom: 6px; padding: 0 14px; border: 1px solid #CFC8B8; background: #FFFFFF; font-size: 14px; font-weight: 700; cursor: pointer">← 목록으로</button></sc-if><div style="font-size: 13px; color: #5E5A52">{{crumb}}</div><h1 style="margin: 4px 0 0; font-size: 26px; font-weight: 700">{{title}}</h1></div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
 <label style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; background: #FFFFFF; border: 1px solid #DDD7CA"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5E5A52" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input type="search" placeholder="이름·연락처·상품명 검색" aria-label="검색" style="border: 0; min-width: 0; width: 200px"></label>
 <sc-if value="{{showAdd}}" hint-placeholder-val="{{ true }}">
@@ -104,13 +104,49 @@ input,select,textarea,button{font:inherit}
 <tbody>
 <sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
 <tr style="border-top: 1px solid #EFEBE2">
-<sc-for list="{{r.cells}}" as="x" hint-placeholder-count="6"><td style="padding: 12px 14px; vertical-align: middle"><span style="{{x.s}}">{{x.t}}</span></td></sc-for>
+<sc-for list="{{r.cells}}" as="x" hint-placeholder-count="6"><td style="padding: 12px 14px; vertical-align: middle"><sc-if value="{{x.isBtn}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{x.go}}" style="min-height: 38px; padding: 0 14px; border: 1px solid #14181F; background: #FFFFFF; font-size: 13px; font-weight: 700; cursor: pointer">{{x.t}}</button></sc-if><sc-if value="{{x.isTxt}}" hint-placeholder-val="{{ true }}"><span style="{{x.s}}">{{x.t}}</span></sc-if></td></sc-for>
 </tr>
 </sc-for>
 </tbody>
 </table>
 </div>
 <div style="margin-top: 10px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 13px; color: #5E5A52"><span>{{note}}</span><span>엑셀 다운로드 · 인쇄</span></div>
+</sc-if>
+
+<sc-if value="{{isSub}}" hint-placeholder-val="{{ false }}">
+<form onSubmit="{{save}}" style="margin-top: 20px; display: flex; flex-direction: column; gap: 18px">
+<sc-for list="{{cards}}" as="cd" hint-placeholder-count="3">
+<section style="background: #FFFFFF; border: 1px solid #DDD7CA; padding: 24px">
+<h2 style="margin: 0; font-size: 18px">{{cd.title}}</h2>
+<sc-if value="{{cd.hasNote}}" hint-placeholder-val="{{ false }}"><p style="margin: 8px 0 0; font-size: 14px; line-height: 1.6; color: #5E5A52">{{cd.note}}</p></sc-if>
+<sc-if value="{{cd.isKv}}" hint-placeholder-val="{{ false }}">
+<dl style="margin: 16px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px 24px">
+<sc-for list="{{cd.items}}" as="it" hint-placeholder-count="6"><div style="{{it.wrap}}"><dt style="font-size: 13px; color: #5E5A52">{{it.k}}</dt><dd style="margin: 4px 0 0; font-size: 16px; font-weight: 700; white-space: pre-line">{{it.v}}</dd></div></sc-for>
+</dl>
+</sc-if>
+<sc-if value="{{cd.isForm}}" hint-placeholder-val="{{ true }}">
+<div style="margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
+<sc-for list="{{cd.fields}}" as="f" hint-placeholder-count="6">
+<div style="{{f.wrap}}">
+<sc-if value="{{f.isInput}}" hint-placeholder-val="{{ true }}"><label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">{{f.label}}<input type="{{f.type}}" defaultValue="{{f.val}}" placeholder="{{f.ph}}" accept="{{f.accept}}" style="min-height: 46px; padding: 0 12px; border: 1px solid #CFC8B8; font-weight: 400; box-sizing: border-box"></label></sc-if>
+<sc-if value="{{f.isSelect}}" hint-placeholder-val="{{ false }}"><label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">{{f.label}}<select defaultValue="{{f.val}}" style="min-height: 46px; padding: 0 10px; border: 1px solid #CFC8B8; background: #FFFFFF; font-weight: 400"><sc-for list="{{f.opts}}" as="o" hint-placeholder-count="3"><option>{{o}}</option></sc-for></select></label></sc-if>
+<sc-if value="{{f.isArea}}" hint-placeholder-val="{{ false }}"><label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">{{f.label}}<textarea rows="4" defaultValue="{{f.val}}" placeholder="{{f.ph}}" style="padding: 10px 12px; border: 1px solid #CFC8B8; font-weight: 400"></textarea></label></sc-if>
+<sc-if value="{{f.isCheck}}" hint-placeholder-val="{{ false }}"><label style="display: flex; gap: 10px; align-items: center; min-height: 46px; font-size: 15px; font-weight: 700"><input type="checkbox" defaultChecked="{{f.on}}" style="width: 20px; height: 20px">{{f.label}}</label></sc-if>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{cd.isList}}" hint-placeholder-val="{{ false }}">
+<ul style="margin: 12px 0 0; padding: 0; list-style: none">
+<sc-for list="{{cd.rows}}" as="li" hint-placeholder-count="3"><li style="padding: 12px 0; border-bottom: 1px solid #EFEBE2; font-size: 15px">{{li}}</li></sc-for>
+</ul>
+</sc-if>
+</section>
+</sc-for>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end">
+<sc-for list="{{actions}}" as="a" hint-placeholder-count="3"><button type="{{a.type}}" onClick="{{a.go}}" style="{{a.style}}">{{a.label}}</button></sc-for>
+</div>
+</form>
 </sc-if>
 
 <sc-if value="{{isForm}}" hint-placeholder-val="{{ false }}">
@@ -189,7 +225,7 @@ input,select,textarea,button{font:inherit}
 class Component extends DCLogic {
   constructor(p) {
     super(p);
-    this.state = { menu: 'dash', filter: 0, form: false, toast: '', loggedIn: true, todos: [false, false, false, false, false], days: 5 };
+    this.state = { menu: 'dash', filter: 0, sub: null, toast: '', loggedIn: true, todos: [false, false, false, false, false], days: 5 };
   }
   renderVals() {
     const s = this.state;
@@ -201,8 +237,9 @@ class Component extends DCLogic {
       '게시중': B('#E5EEE7', '#24553A'), '승인대기': B('#F6E7D2', '#7A4A12'), '확인완료': B('#E5EEE7', '#24553A'), '확인필요': B('#F6E7D2', '#7A4A12'), '만료임박': B('#F6DCDC', '#8A2A2A'), '특별약관': B('#F6E7D2', '#7A4A12')
     };
     const act = 'display: inline-block; padding: 6px 12px; border: 1px solid #14181F; font-size: 13px; font-weight: 700';
-    const cell = (t) => ({ t, s: ST[t] || (t === '수정' || t === '보기' || t === '답변' || t === '확인' ? act : '') });
-    const row = (arr) => ({ cells: arr.map(cell) });
+    const ACT = ['수정', '보기', '답변', '확인'];
+    const cell = (t, idx) => ({ t, s: ST[t] || '', isBtn: ACT.indexOf(t) >= 0, isTxt: ACT.indexOf(t) < 0, go: () => this.setState({ sub: { idx }, toast: '' }) });
+    const row = (arr, idx) => ({ cells: arr.map((t) => cell(t, idx)) });
     const P = '[이름]', T = '[연락처]', D = '[날짜]';
     const sections = {
       consult: { title: '상담 신청 관리', badge: '[0]', filters: ['전체', '신규', '상담중', '완료'], cols: ['접수일', '이름', '연락처', '희망 여행지', '출발 공항', '희망 상담시간', '상태', ''],
@@ -225,7 +262,7 @@ class Component extends DCLogic {
         rows: [['[설명회명]', '[일시]', '[장소]', '방콕 3박5일 노팁·노옵션', '[0]명', '설명회 자료 링크', '수정'], ['[설명회명]', '[일시]', '[장소]', '호남대 도쿄연수', '[0]명', '[자료]', '수정']], note: '' }
     };
     const order = [['dash', '대시보드'], ['consult', '상담 신청'], ['resv', '예약 관리'], ['names', '네임리스트'], ['products', '상품 관리'], ['dates', '출발일·요금'], ['deals', '특가·배너'], ['notice', '공지사항'], ['reviews', '후기 관리'], ['briefing', '설명회 일정'], ['settings', '회사 정보 설정']];
-    const go = (k) => this.setState({ menu: k, filter: 0, form: false, toast: '' });
+    const go = (k, sub) => this.setState({ menu: k, filter: 0, sub: sub || null, toast: '' });
     const menu = order.map((m) => {
       const on = s.menu === m[0];
       const b = sections[m[0]] ? sections[m[0]].badge : '';
@@ -239,20 +276,85 @@ class Component extends DCLogic {
     if (sec) {
       const fl = sec.filters[s.filter];
       const statusCol = sec.cols.indexOf('상태');
-      rows = sec.rows.filter((r) => s.menu === 'dates' || !fl || s.filter === 0 || statusCol < 0 || r[statusCol] === fl).map(row);
+      rows = sec.rows.map((r, i) => [r, i]).filter((p) => s.menu === 'dates' || !fl || s.filter === 0 || statusCol < 0 || p[0][statusCol] === fl).map((p) => row(p[0], p[1]));
     }
     const todoText = ['신규 상담 신청 연락하기', '입금대기 예약 입금 확인', 'NK 발리 여권 만료임박 고객 안내', '다음 주 출발 행사 최종 명단 확정', '설명회 자료 출력·배포'];
     const titleMap = { dash: '대시보드', settings: '회사 정보 설정' };
-    const isForm = s.menu === 'products' && s.form;
+    const isForm = s.menu === 'products' && !!s.sub;
+    const isNew = !!s.sub && s.sub.idx == null;
+    const r0 = s.sub && s.sub.idx != null && sec ? sec.rows[s.sub.idx] : null;
+    const v = (i) => (r0 ? r0[i] : '');
+    const F = (label, type, o) => { const f = Object.assign({ label, type, val: '', ph: '', opts: [], full: false, on: false, accept: '' }, o || {}); f.isSelect = type === 'select'; f.isArea = type === 'area'; f.isCheck = type === 'check'; f.isInput = !f.isSelect && !f.isArea && !f.isCheck; f.wrap = f.full || f.isArea ? 'grid-column: 1 / -1' : ''; return f; };
+    const KV = (title, pairs, note) => ({ title, isKv: true, items: pairs.map((x) => ({ k: x[0], v: x[1], wrap: x[2] ? 'grid-column: 1 / -1' : '' })), hasNote: !!note, note: note || '' });
+    const FORM = (title, fields, note) => ({ title, isForm: true, fields, hasNote: !!note, note: note || '' });
+    const LIST = (title, rows, note) => ({ title, isList: true, rows, hasNote: !!note, note: note || '' });
+    const msg = (m) => () => this.setState({ toast: m });
+    const btn = (label, primary, goFn, isSubmit) => ({ label, type: isSubmit ? 'submit' : 'button', go: goFn || (() => {}), style: 'min-height: 52px; padding: 0 26px; font-weight: 700; cursor: pointer; ' + (primary ? 'border: 0; background: #14181F; color: #D9C39A' : 'border: 1px solid #CFC8B8; background: #FFFFFF; color: #14181F') });
+    const SAVE = btn('저장', true, null, true);
+    const CANCEL = btn('취소', false, () => this.setState({ sub: null }));
+    const EVENTS = ['NK 발리', '호남대 도쿄연수', '상해·항주 AI연수', '하노이·하롱 리피터', '호치민·붕따우', '방콕 노팁·노옵션'];
+    const PRODS = ['다낭 고품격 노팁·노옵션', '방콕·파타야 고품격', '라오스 블루라군·카약킹', '나트랑 호핑+사막+머드온천', '하노이·하롱베이 리피터', '미토·구찌·붕따우 + 마사지'];
+    const AIRPORTS = ['무안', '청주', '김해', '대구', '인천'];
+    let cards = [], actions = [], subName = '';
+    if (s.sub && !isForm) {
+      const m = s.menu;
+      if (m === 'consult') {
+        subName = isNew ? '상담 직접 등록' : '상담 상세';
+        cards = isNew ? [FORM('상담 정보', [F('이름', 'text'), F('연락처', 'tel', { ph: '010-0000-0000' }), F('희망 여행지', 'text'), F('출발 공항', 'select', { opts: AIRPORTS }), F('희망 상담일', 'date'), F('희망 시간', 'select', { opts: ['오전 (9~12시)', '오후 (13~15시)', '오후 (15~18시)'] }), F('접수 경로', 'select', { opts: ['전화', '카카오톡', '방문', '홈페이지'] }), F('문의 내용', 'area')])]
+          : [KV('신청 내용', [['접수일', v(0)], ['이름', v(1)], ['연락처', v(2)], ['희망 여행지', v(3)], ['출발 공항', v(4)], ['희망 상담시간', v(5)], ['문의 내용', '[고객이 남긴 문의 내용]', true]]),
+             FORM('상담 처리', [F('상태', 'select', { opts: ['신규', '상담중', '완료'], val: v(6) }), F('담당자', 'select', { opts: ['[담당자 1]', '[담당자 2]'] }), F('다음 연락일', 'date'), F('상담 메모 추가', 'area', { ph: '통화 내용, 견적 금액, 다음 할 일' })]),
+             LIST('상담 기록', ['[날짜] 첫 통화 · [메모]', '[날짜] 견적 안내 · [메모]'])];
+        actions = isNew ? [CANCEL, SAVE] : [btn('안내 문자 보내기', false, msg('문자 발송은 실제 제작 단계에서 문자 서비스와 연결됩니다.')), btn('예약으로 전환', false, () => go('resv', {})), SAVE];
+      } else if (m === 'resv') {
+        subName = isNew ? '예약 직접 등록' : '예약 상세';
+        cards = isNew ? [FORM('예약 정보', [F('상품', 'select', { opts: PRODS, full: true }), F('출발일', 'date'), F('예약자명', 'text'), F('연락처', 'tel'), F('성인', 'number', { val: '2' }), F('아동', 'number', { val: '0' }), F('유아', 'number', { val: '0' }), F('결제 예정 금액 (원)', 'number'), F('메모', 'area')])]
+          : [KV('예약 정보', [['예약번호', v(0)], ['상품', v(1)], ['출발일', v(2)], ['예약자', v(3)], ['인원', v(4)], ['결제 금액', v(5)]]),
+             FORM('예약 처리', [F('상태', 'select', { opts: ['예약신청', '입금대기', '예약확정', '취소'], val: v(6) }), F('입금자명', 'text'), F('입금일', 'date'), F('예약금 입금 확인', 'check'), F('잔금 입금 확인', 'check'), F('메모', 'area')]),
+             LIST('여행자 명단', ['1. [한글명] · [영문명] · [생년월일] · 여권 [번호] · 만료 [날짜]', '2. [한글명] · [영문명] · [생년월일] · 여권 [번호] · 만료 [날짜]'], '여권 정보는 네임리스트 메뉴와 연결됩니다.')];
+        actions = isNew ? [CANCEL, SAVE] : [btn('예약 확인서 출력', false, msg('예약 확인서 양식은 실제 제작 단계에서 연결됩니다.')), btn('네임리스트에 추가', false, () => go('names', {})), btn('확정 안내 문자', false, msg('문자 발송은 실제 제작 단계에서 연결됩니다.')), SAVE];
+      } else if (m === 'names') {
+        subName = isNew ? '여권 명단 등록' : '여권 정보 수정';
+        cards = [FORM('여권 정보', [F('행사', 'select', { opts: EVENTS, val: v(0) }), F('한글명', 'text', { val: v(1) }), F('영문 성 (SURNAME)', 'text', { ph: 'HONG' }), F('영문 이름 (GIVEN NAME)', 'text', { ph: 'GILDONG' }), F('성별', 'select', { opts: ['남', '여'] }), F('생년월일', 'date'), F('여권번호', 'text', { ph: 'M12345678' }), F('여권 발급일', 'date'), F('여권 만료일', 'date'), F('연락처', 'tel'), F('방 배정', 'text', { ph: '2인 1실 · [동반자명]' }), F('비고', 'area', { ph: '식사 제한, 특이사항' })], '영문명은 여권과 한 글자도 다르면 안 됩니다. 만료일이 출발일 기준 6개월 미만이면 "만료임박"으로 표시됩니다.')];
+        if (isNew) cards.push(FORM('엑셀로 한 번에 올리기', [F('명단 엑셀 파일', 'file', { accept: '.xlsx,.xls', full: true })], '사무실의 NK_BALI_여권명단.xlsx 양식 그대로 올리면 됩니다.'));
+        actions = [CANCEL, SAVE];
+      } else if (m === 'dates') {
+        subName = isNew ? '출발일 등록' : '출발일·요금 수정';
+        cards = [FORM('출발 정보', [F('상품', 'select', { opts: PRODS, val: '', full: true }), F('출발일', 'text', { val: v(1), ph: '12.20 (일)' }), F('귀국일', 'text', { val: v(2) }), F('가는 편', 'text', { ph: 'QH [편명] · 무안 [시각]' }), F('오는 편', 'text', { ph: 'QH [편명] · 다낭 [시각]' })]),
+                 FORM('요금 · 좌석', [F('성인 요금 (원)', 'number'), F('아동 요금 (원)', 'number'), F('유아 요금 (원)', 'number'), F('전체 좌석', 'number'), F('예약 좌석', 'number'), F('상태', 'select', { opts: ['예약가능', '마감임박', '예약마감'], val: v(5) }), F('홈페이지 출발일 요금표에 표시', 'check', { on: true })])];
+        actions = [CANCEL, SAVE];
+      } else if (m === 'deals') {
+        subName = isNew ? '특가·배너 작성' : '특가·배너 수정';
+        cards = [FORM('내용', [F('구분', 'select', { opts: ['특가', '배너', '항공 특가'], val: v(0) }), F('제목', 'text', { val: v(1), full: true }), F('노출 위치', 'select', { opts: ['메인 · 이번 주 특가', '메인 상단 줄', '메인 첫 화면', '항공권 페이지'], val: v(2) }), F('연결 상품', 'select', { opts: PRODS }), F('시작일', 'date'), F('종료일', 'date'), F('이미지', 'file', { accept: 'image/*' }), F('안내 문구', 'area'), F('지금 게시', 'check', { on: v(4) !== '숨김' })])];
+        actions = [CANCEL, SAVE];
+      } else if (m === 'notice') {
+        subName = isNew ? '공지 작성' : '공지 수정';
+        cards = [FORM('공지 내용', [F('분류', 'select', { opts: ['안내', '항공', '출발 안내', '이벤트'] }), F('게시 상태', 'select', { opts: ['게시중', '숨김'], val: v(4) }), F('제목', 'text', { val: v(1), full: true }), F('본문', 'area', { ph: '공지 내용을 입력하세요' }), F('첨부 파일', 'file'), F('목록 맨 위에 고정', 'check')])];
+        actions = [CANCEL, SAVE];
+      } else if (m === 'reviews') {
+        subName = isNew ? '후기 직접 등록' : '후기 확인';
+        cards = isNew ? [FORM('후기 내용', [F('작성자', 'text'), F('상품', 'select', { opts: PRODS }), F('별점', 'select', { opts: ['5점', '4점', '3점', '2점', '1점'] }), F('내용', 'area'), F('사진', 'file', { accept: 'image/*' })], '전화·카톡으로 받은 후기를 고객 동의를 받고 등록합니다.')]
+          : [KV('후기 내용', [['작성일', v(0)], ['작성자', v(1)], ['상품', v(2)], ['별점', v(3)], ['내용', '[고객이 남긴 후기 내용]', true], ['첨부 사진', '[사진]', true]]),
+             FORM('처리', [F('노출', 'select', { opts: ['승인대기', '게시중', '숨김'], val: v(5) }), F('관리자 답글', 'area', { ph: '소중한 후기 감사합니다…' })])];
+        actions = isNew ? [CANCEL, SAVE] : [btn('숨김', false, msg('후기를 숨겼습니다. (시안)')), btn('승인하고 게시', true, msg('후기가 홈페이지에 게시되었습니다. (시안)')), SAVE];
+      } else if (m === 'briefing') {
+        subName = isNew ? '설명회 등록' : '설명회 수정';
+        cards = [FORM('설명회 정보', [F('설명회명', 'text', { val: v(0), full: true }), F('대상 행사', 'select', { opts: EVENTS.concat(['방콕 3박5일 노팁·노옵션']), val: v(3) }), F('일시', 'text', { val: v(1), ph: '2026-12-12 (토) 14:00' }), F('장소', 'text', { val: v(2) }), F('예상 참석 인원', 'number'), F('설명회 자료 링크', 'text', { ph: 'https://claude.ai/artifact/…' }), F('자료 파일 (PPT·PDF)', 'file'), F('참석자 안내 문구', 'area', { ph: '일시, 장소, 준비물(여권 사본 등)' })])];
+        actions = [CANCEL, btn('참석자에게 안내 문자', false, msg('문자 발송은 실제 제작 단계에서 연결됩니다.')), SAVE];
+      }
+    }
+    const isSub = !!s.sub && !isForm && cards.length > 0;
     return {
       loggedIn: s.loggedIn, loggedOut: !s.loggedIn,
       login: (e) => { e.preventDefault(); this.setState({ loggedIn: true }); },
       logout: () => this.setState({ loggedIn: false }),
       menu,
-      title: isForm ? '상품 등록' : (sec ? sec.title : titleMap[s.menu]),
-      showAdd: s.menu === 'products' || s.menu === 'notice' || s.menu === 'deals' || s.menu === 'briefing' || s.menu === 'names',
-      addLabel: s.menu === 'products' ? '+ 상품 등록' : (s.menu === 'names' ? '엑셀 명단 올리기' : '+ 새로 작성'),
-      add: () => s.menu === 'products' ? this.setState({ form: true, toast: '' }) : this.setState({ toast: '작성 화면은 실제 제작 단계에서 연결됩니다.' }),
+      title: isForm ? (isNew ? '상품 등록' : '상품 수정') : (isSub ? subName : (sec ? sec.title : titleMap[s.menu])),
+      crumb: '관리자 › ' + (sec ? sec.title : titleMap[s.menu]) + (isSub || isForm ? ' › ' + (isForm ? (isNew ? '상품 등록' : '상품 수정') : subName) : ''),
+      hasBack: isSub || isForm, back: () => this.setState({ sub: null }),
+      isSub, cards, actions,
+      showAdd: !!sec && !s.sub,
+      addLabel: ({ consult: '+ 상담 직접 등록', resv: '+ 예약 직접 등록', names: '+ 명단 등록 · 엑셀', products: '+ 상품 등록', dates: '+ 출발일 등록', deals: '+ 특가·배너 작성', notice: '+ 공지 작성', reviews: '+ 후기 직접 등록', briefing: '+ 설명회 등록' })[s.menu] || '+ 새로 작성',
+      add: () => this.setState({ sub: {}, toast: '' }),
       toast: !!s.toast, toastText: s.toast, closeToast: () => this.setState({ toast: '' }),
       isDash: s.menu === 'dash',
       kpis: [
@@ -266,15 +368,15 @@ class Component extends DCLogic {
         { d: '12.13', t: '무안출발 다낭 3박5일', n: '[0]명' }, { d: '12.20', t: '무안출발 다낭 3박5일', n: '[0]명' },
         { d: '[날짜]', t: 'NK 발리', n: '[0]명' }, { d: '[날짜]', t: '호남대 도쿄연수', n: '[0]명' }
       ],
-      isTable: !!sec && !isForm,
+      isTable: !!sec && !s.sub,
       hasFilters: !!sec && sec.filters.length > 0,
       filters: sec ? sec.filters.map((label, k) => ({ label, on: k === s.filter ? 'true' : 'false', style: fstyle(k === s.filter), pick: () => this.setState({ filter: k }) })) : [],
       cols: sec ? sec.cols : [], rows, note: sec ? sec.note : '',
       isForm,
       dayRows: Array.from({ length: s.days }, (x, k) => ({ n: k + 1, titleLabel: (k + 1) + '일차 제목', mealLabel: (k + 1) + '일차 식사', hotelLabel: (k + 1) + '일차 숙박', descLabel: (k + 1) + '일차 설명' })),
       addDay: () => this.setState({ days: Math.min(15, s.days + 1) }),
-      cancelForm: () => this.setState({ form: false }),
-      save: (e) => { e.preventDefault(); this.setState({ form: false, toast: '저장되었습니다. (시안 화면이라 실제 저장은 되지 않습니다)' }); },
+      cancelForm: () => this.setState({ sub: null }),
+      save: (e) => { e.preventDefault(); this.setState({ sub: null, toast: '저장되었습니다. (시안 화면이라 실제 저장은 되지 않습니다)' }); },
       isSettings: s.menu === 'settings',
       settings: [
         { label: '상호', ph: '상현투어' }, { label: '대표자명', ph: '[대표자명]' }, { label: '대표번호', ph: '[대표번호]' }, { label: '항공 상담 번호', ph: '[번호]' },
