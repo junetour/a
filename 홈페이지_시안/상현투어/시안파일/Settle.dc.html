@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>상현투어 정산 관리</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3F0E8}
+a{color:#14181F;text-decoration:none}
+.serif{font-family:'Noto Serif KR',serif}
+input,select,button{font:inherit}
+.num{font-variant-numeric:tabular-nums}
+@media print{aside,.noprint{display:none !important}}
+</style>
+</helmet>
+<div style="font-family: 'Noto Sans KR', system-ui, sans-serif; color: #14181F; background: #F3F0E8; min-height: 100vh; display: flex; flex-wrap: wrap">
+
+<aside style="flex: 1 1 220px; max-width: 100%; background: #14181F; color: #FFFFFF; padding: 22px 14px; box-sizing: border-box">
+<div style="padding: 0 10px 18px; border-bottom: 1px solid #2E3540"><div class="serif" style="font-size: 22px; font-weight: 900">상현투어</div><div style="font-size: 12px; color: #D9C39A; margin-top: 2px">관리자 · 정산 관리</div></div>
+<nav aria-label="정산 메뉴" style="margin-top: 14px; display: flex; flex-direction: column; gap: 2px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+<button type="button" onClick="{{t.pick}}" aria-current="{{t.cur}}" style="{{t.style}}"><span>{{t.label}}</span><span style="{{t.badgeStyle}}">{{t.badge}}</span></button>
+</sc-for>
+</nav>
+<div style="margin-top: 20px; padding: 14px 10px 0; border-top: 1px solid #2E3540; display: flex; flex-direction: column; gap: 4px; font-size: 14px">
+<a href="Admin.dc.html" style="padding: 10px 0; color: #C9CCD3">← 관리자 메인 (예약·명단·상품)</a>
+<a href="Main.dc.html" style="padding: 10px 0; color: #C9CCD3">홈페이지 보기 ↗</a>
+</div>
+</aside>
+
+<main style="flex: 999 1 720px; min-width: 0; padding: 28px 32px 60px; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
+<div>
+<sc-if value="{{hasBack}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{back}}" class="noprint" style="min-height: 40px; margin-bottom: 6px; padding: 0 14px; border: 1px solid #CFC8B8; background: #FFFFFF; font-size: 14px; font-weight: 700; cursor: pointer">← 행사 목록으로</button></sc-if>
+<div style="font-size: 13px; color: #5E5A52">{{crumb}}</div>
+<h1 style="margin: 4px 0 0; font-size: 26px; font-weight: 700">{{title}}</h1>
+</div>
+<span style="padding: 6px 12px; background: #F6E7D2; color: #7A4A12; font-size: 13px; font-weight: 700">모든 금액은 예시 숫자입니다 · 실제 금액으로 바꿔 입력</span>
+</div>
+
+<sc-if value="{{toast}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="margin-top: 16px; padding: 14px 18px; background: #E5EEE7; color: #24553A; font-weight: 700; display: flex; justify-content: space-between; gap: 12px; align-items: center">{{toastText}}<button type="button" onClick="{{closeToast}}" style="min-height: 36px; border: 0; background: transparent; color: #24553A; cursor: pointer">닫기</button></div>
+</sc-if>
+
+<sc-if value="{{showKpi}}" hint-placeholder-val="{{ true }}">
+<div style="margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="4">
+<div style="background: #FFFFFF; border: 1px solid #DDD7CA; padding: 18px"><div style="font-size: 13px; color: #5E5A52">{{k.label}}</div><div class="serif num" style="{{k.color}}">{{k.v}}</div><div style="margin-top: 2px; font-size: 12px; color: #8A867E">{{k.sub}}</div></div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{isList}}" hint-placeholder-val="{{ true }}">
+<div style="margin-top: 20px; background: #FFFFFF; border: 1px solid #DDD7CA; overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 14px; min-width: 860px">
+<thead><tr style="background: #FAF8F3"><sc-for list="{{cols}}" as="c" hint-placeholder-count="8"><th scope="col" style="{{c.style}}">{{c.t}}</th></sc-for></tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="4">
+<tr style="border-top: 1px solid #EFEBE2">
+<sc-for list="{{r.cells}}" as="x" hint-placeholder-count="8"><td class="num" style="{{x.style}}"><sc-if value="{{x.isBtn}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{x.go}}" style="min-height: 38px; padding: 0 14px; border: 1px solid #14181F; background: #FFFFFF; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap">{{x.t}}</button></sc-if><sc-if value="{{x.isTxt}}" hint-placeholder-val="{{ true }}"><span style="{{x.badge}}">{{x.t}}</span></sc-if></td></sc-for>
+</tr>
+</sc-for>
+</tbody>
+<tfoot><tr style="border-top: 2px solid #14181F; background: #FAF8F3"><sc-for list="{{foot}}" as="f" hint-placeholder-count="8"><td class="num" style="{{f.style}}">{{f.t}}</td></sc-for></tr></tfoot>
+</table>
+</div>
+<p style="margin: 10px 0 0; font-size: 13px; line-height: 1.7; color: #5E5A52">{{note}}</p>
+<div class="noprint" style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" onClick="{{csv}}" style="min-height: 46px; padding: 0 20px; border: 1px solid #14181F; background: #FFFFFF; font-weight: 700; cursor: pointer">엑셀(CSV) 내려받기</button>
+<button type="button" onClick="{{print}}" style="min-height: 46px; padding: 0 20px; border: 1px solid #CFC8B8; background: #FFFFFF; cursor: pointer">인쇄</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isSheet}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 20px; background: #FFFFFF; border: 1px solid #DDD7CA; padding: 18px 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; font-size: 14px">
+<sc-for list="{{head}}" as="h" hint-placeholder-count="6"><div><div style="color: #5E5A52; font-size: 12px">{{h.k}}</div><div style="margin-top: 2px; font-weight: 700">{{h.v}}</div></div></sc-for>
+</div>
+<div style="margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; align-items: start">
+<sc-for list="{{blocks}}" as="b" hint-placeholder-count="2">
+<section style="background: #FFFFFF; border: 1px solid #DDD7CA; padding: 22px">
+<h2 style="margin: 0; font-size: 18px; display: flex; justify-content: space-between; gap: 8px"><span>{{b.title}}</span><span class="num" style="color: #7E6230">{{b.total}}</span></h2>
+<div style="margin-top: 10px; display: flex; flex-direction: column">
+<sc-for list="{{b.fields}}" as="f" hint-placeholder-count="5">
+<div style="display: grid; grid-template-columns: 1fr 130px; gap: 6px 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid #EFEBE2">
+<label for="{{f.id}}" style="font-size: 14px; font-weight: 700">{{f.label}}<span style="display: block; font-size: 12px; font-weight: 400; color: #8A867E">{{f.hint}}</span></label>
+<input id="{{f.id}}" type="number" inputmode="numeric" value="{{f.val}}" onInput="{{f.set}}" class="num" style="min-height: 42px; width: 100%; box-sizing: border-box; padding: 0 10px; border: 1px solid #CFC8B8; text-align: right">
+<div class="num" style="grid-column: 1 / -1; text-align: right; font-size: 13px; color: #5E5A52">{{f.calc}}</div>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-for>
+<section style="background: #14181F; color: #FFFFFF; padding: 22px">
+<h2 style="margin: 0; font-size: 18px; color: #D9C39A">정산 결과</h2>
+<dl style="margin: 12px 0 0; display: grid; grid-template-columns: 1fr auto; gap: 0">
+<sc-for list="{{result}}" as="r" hint-placeholder-count="6">
+<dt style="padding: 11px 0; border-bottom: 1px solid #2E3540; color: #C9CCD3">{{r.k}}</dt><dd class="num" style="{{r.color}}">{{r.v}}</dd>
+</sc-for>
+</dl>
+<div style="margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
+<sc-for list="{{bal}}" as="r" hint-placeholder-count="2">
+<div style="background: #262C36; padding: 14px"><div style="font-size: 12px; color: #A9AEB8">{{r.k}}</div><div class="num" style="{{r.color}}">{{r.v}}</div><div style="margin-top: 2px; font-size: 12px; color: #A9AEB8">{{r.sub}}</div></div>
+</sc-for>
+</div>
+</section>
+</div>
+<div class="noprint" style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end">
+<button type="button" onClick="{{print}}" style="min-height: 52px; padding: 0 24px; border: 1px solid #CFC8B8; background: #FFFFFF; font-weight: 700; cursor: pointer">정산서 인쇄</button>
+<button type="button" onClick="{{resetSheet}}" style="min-height: 52px; padding: 0 24px; border: 1px solid #CFC8B8; background: #FFFFFF; cursor: pointer">처음 숫자로</button>
+<button type="button" onClick="{{closeSheet}}" style="min-height: 52px; padding: 0 28px; border: 0; background: #14181F; color: #D9C39A; font-weight: 700; cursor: pointer">{{closeLabel}}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isCancel}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; align-items: start">
+<section style="background: #FFFFFF; border: 1px solid #DDD7CA; padding: 22px">
+<h2 style="margin: 0; font-size: 18px">취소 내용 입력</h2>
+<div role="radiogroup" aria-label="예약 경로" style="margin-top: 14px; display: flex; gap: 6px">
+<sc-for list="{{chans}}" as="t" hint-placeholder-count="2"><button type="button" role="radio" aria-checked="{{t.on}}" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button></sc-for>
+</div>
+<div role="radiogroup" aria-label="약관 종류" style="margin-top: 6px; display: flex; gap: 6px">
+<sc-for list="{{terms}}" as="t" hint-placeholder-count="2"><button type="button" role="radio" aria-checked="{{t.on}}" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button></sc-for>
+</div>
+<div style="margin-top: 6px; display: flex; flex-direction: column">
+<sc-for list="{{cfields}}" as="f" hint-placeholder-count="5">
+<div style="display: grid; grid-template-columns: 1fr 150px; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid #EFEBE2">
+<label for="{{f.id}}" style="font-size: 14px; font-weight: 700">{{f.label}}<span style="display: block; font-size: 12px; font-weight: 400; color: #8A867E">{{f.hint}}</span></label>
+<input id="{{f.id}}" type="number" inputmode="numeric" value="{{f.val}}" onInput="{{f.set}}" class="num" style="min-height: 42px; width: 100%; box-sizing: border-box; padding: 0 10px; border: 1px solid #CFC8B8; text-align: right">
+</div>
+</sc-for>
+</div>
+</section>
+<section style="background: #14181F; color: #FFFFFF; padding: 22px">
+<h2 style="margin: 0; font-size: 18px; color: #D9C39A">계산 결과</h2>
+<div style="margin-top: 12px; padding: 12px 14px; background: #262C36; font-size: 14px; line-height: 1.6">적용 구간: <b style="color: #D9C39A">{{cRule}}</b></div>
+<dl style="margin: 8px 0 0; display: grid; grid-template-columns: 1fr auto">
+<sc-for list="{{cres}}" as="r" hint-placeholder-count="4">
+<dt style="padding: 11px 0; border-bottom: 1px solid #2E3540; color: #C9CCD3">{{r.k}}</dt><dd class="num" style="{{r.color}}">{{r.v}}</dd>
+</sc-for>
+</dl>
+<p style="margin: 12px 0 0; font-size: 13px; line-height: 1.7; color: #C9CCD3">{{cNote}}</p>
+<button type="button" onClick="{{cSave}}" class="noprint" style="margin-top: 16px; width: 100%; min-height: 52px; border: 0; background: #D9C39A; color: #14181F; font-weight: 700; cursor: pointer">환불 처리 등록</button>
+</section>
+<section style="grid-column: 1 / -1; background: #FFFFFF; border: 1px solid #DDD7CA; padding: 22px; overflow-x: auto">
+<h2 style="margin: 0; font-size: 18px">{{cTableTitle}}</h2>
+<table style="margin-top: 12px; width: 100%; border-collapse: collapse; font-size: 14px; min-width: 420px">
+<tbody><sc-for list="{{ctable}}" as="r" hint-placeholder-count="6"><tr style="{{r.style}}"><td style="padding: 10px 12px; border-bottom: 1px solid #EFEBE2">{{r.k}}</td><td style="padding: 10px 12px; border-bottom: 1px solid #EFEBE2; font-weight: 700">{{r.v}}</td></tr></sc-for></tbody>
+</table>
+<p style="margin: 10px 0 0; font-size: 13px; line-height: 1.7; color: #5E5A52">특별약관은 무안출발 전세기 상품 기준(오렌지투어 참고 수정본), 표준약관은 국외여행 표준약관·소비자분쟁해결기준 기준입니다. 실제 적용 전 최신 기준을 확인해 주세요.</p>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{isMonth}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px">
+<sc-for list="{{months}}" as="m" hint-placeholder-count="2">
+<section style="background: #FFFFFF; border: 1px solid #DDD7CA; padding: 22px">
+<h2 style="margin: 0; font-size: 18px">{{m.label}}</h2>
+<div style="margin-top: 14px; display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{m.bars}}" as="b" hint-placeholder-count="3">
+<div><div style="display: flex; justify-content: space-between; font-size: 14px"><span style="font-weight: 700">{{b.k}}</span><span class="num">{{b.v}}</span></div><div style="margin-top: 4px; height: 10px; background: #EFEBE2"><div style="{{b.bar}}"></div></div></div>
+</sc-for>
+</div>
+<div style="margin-top: 14px; font-size: 14px; color: #5E5A52">{{m.sub}}</div>
+</section>
+</sc-for>
+</div>
+</sc-if>
+
+<section class="noprint" style="margin-top: 24px; background: #FFFFFF; border: 1px solid #DDD7CA; padding: 20px 22px">
+<h2 style="margin: 0; font-size: 16px">정산 흐름 (여행사 전용 ERP 기본 구조)</h2>
+<ol style="margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; font-size: 14px">
+<sc-for list="{{flow}}" as="f" hint-placeholder-count="7"><li style="padding: 8px 12px; background: #FAF8F3; border: 1px solid #E6E1D6"><b style="color: #7E6230">{{f.n}}</b> {{f.t}}</li></sc-for>
+</ol>
+<p style="margin: 12px 0 0; font-size: 13px; line-height: 1.7; color: #5E5A52">매출을 총액으로 잡을지 알선수수료(순액)로 잡을지, 랜드사·해외 지상비 지급 증빙을 어떻게 받을지는 회사 세무 처리 방식에 따라 다릅니다. 실제 운영 전에 세무사와 확인해 주세요.</p>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { tab: 'events', ev: null, edits: {}, done: {}, toast: '', term: 'special', ch: 'b2c', c: { fare: 1199000, pax: 2, deposit: 300000, paid: 2398000, days: 25, comm: 9 } };
+  }
+  renderVals() {
+    const s = this.state;
+    const won = (n) => (Math.round(n) < 0 ? '-' : '') + Math.abs(Math.round(n)).toLocaleString('ko-KR') + '원';
+    const usd = (n) => '$' + Math.round(n).toLocaleString('en-US');
+    const pct = (n) => (isFinite(n) ? (Math.round(n * 10) / 10) : 0) + '%';
+    const B = (bg, fg) => 'display: inline-block; padding: 3px 10px; font-size: 12px; font-weight: 700; white-space: nowrap; background: ' + bg + '; color: ' + fg;
+    const BADGE = { '정산중': B('#F6E7D2', '#7A4A12'), '정산완료': B('#E5EEE7', '#24553A'), '완납': B('#E5EEE7', '#24553A'), '잔금대기': B('#F6E7D2', '#7A4A12'), '연체': B('#F6DCDC', '#8A2A2A'), '지급완료': B('#E5EEE7', '#24553A'), '지급예정': B('#E3ECF6', '#1F4C7A'), '일부지급': B('#F6E7D2', '#7A4A12'), '입금완료': B('#E5EEE7', '#24553A'), '입금대기': B('#F6E7D2', '#7A4A12'), '해당없음': B('#ECEAE5', '#5E5A52'), '직판': B('#E3ECF6', '#1F4C7A'), '여행사': B('#EFE6F6', '#5B3A7A') };
+    const NET = '넷 입금 (판매가 − 커미션)', GROSS = '총액 입금 후 커미션 지급';
+    const BASE = [
+      { id: 'E1', name: '무안출발 다낭 3박5일', dep: '12.20', month: '2026년 12월', land: '[다낭 랜드사]', air: '[전세기 항공사]', ex: 1450,
+        ags: [{ name: '[A여행사]', mode: 'net' }, { name: '[B여행사]', mode: 'gross' }],
+        v: { pa: 10, pc: 2, pi: 1, sa: 1199000, sc: 1099000, si: 200000, extra: 300000, recv: 9000000,
+             a0pa: 6, a0pc: 0, a0cm: 9, a0rv: 6546540, a0cp: 0, a1pa: 4, a1pc: 0, a1cm: 8, a1rv: 4796000, a1cp: 0,
+             airc: 430000, landc: 230, ins: 15000, escort: 600000, etc: 200000, payAir: 9460000, payLand: 0 } },
+      { id: 'E2', name: '무안출발 방콕·파타야 4박6일', dep: '12.27', month: '2026년 12월', land: '[태국 랜드사]', air: '[전세기 항공사]', ex: 1450,
+        ags: [{ name: '[A여행사]', mode: 'net' }],
+        v: { pa: 10, pc: 0, pi: 0, sa: 1439000, sc: 0, si: 0, extra: 0, recv: 14390000,
+             a0pa: 6, a0pc: 0, a0cm: 9, a0rv: 0, a0cp: 0,
+             airc: 520000, landc: 290, ins: 18000, escort: 700000, etc: 150000, payAir: 8320000, payLand: 4640 } },
+      { id: 'E3', name: '무안출발 라오스 3박5일', dep: '01.03', month: '2027년 1월', land: '[라오스 랜드사]', air: '[전세기 항공사]', ex: 1450,
+        ags: [],
+        v: { pa: 12, pc: 2, pi: 0, sa: 1249000, sc: 1149000, si: 0, extra: 0, recv: 5000000,
+             airc: 450000, landc: 260, ins: 15000, escort: 600000, etc: 100000, payAir: 0, payLand: 0 } },
+      { id: 'E4', name: '청주출발 장가계 4박5일 (단체)', dep: '01.10', month: '2027년 1월', land: '[중국 랜드사]', air: '[항공사]', ex: 1450,
+        ags: [{ name: '[C여행사]', mode: 'gross' }],
+        v: { pa: 0, pc: 0, pi: 0, sa: 990000, sc: 0, si: 0, extra: 500000, recv: 500000,
+             a0pa: 25, a0pc: 0, a0cm: 7, a0rv: 0, a0cp: 0,
+             airc: 380000, landc: 210, ins: 12000, escort: 800000, etc: 300000, payAir: 0, payLand: 0 } }
+    ];
+    const calc = (e) => {
+      const v = Object.assign({}, e.v, s.edits[e.id] || {});
+      const ex = v.ex != null ? v.ex : e.ex;
+      const b2c = v.pa * v.sa + v.pc * v.sc + v.pi * v.si + v.extra;
+      const ags = e.ags.map((a, i) => {
+        const k = 'a' + i; const pa = v[k + 'pa'], pc = v[k + 'pc'], cm = v[k + 'cm'], rv = v[k + 'rv'], cp = v[k + 'cp'];
+        const gross = pa * v.sa + pc * v.sc; const comm = gross * cm / 100;
+        const due = a.mode === 'net' ? gross - comm : gross;
+        return { name: a.name, mode: a.mode, k, pa, pc, cm, rv, cp, pax: pa + pc, gross, comm, due, left: due - rv, commLeft: a.mode === 'gross' ? comm - cp : 0 };
+      });
+      const b2b = ags.reduce((x, a) => x + a.gross, 0), comm = ags.reduce((x, a) => x + a.comm, 0);
+      const paxB2C = v.pa + v.pc + v.pi, paxB2B = ags.reduce((x, a) => x + a.pax, 0);
+      const seat = v.pa + v.pc + paxB2B;
+      const sales = b2c + b2b, net = sales - comm;
+      const air = seat * v.airc, landUsd = seat * v.landc, land = landUsd * ex, ins = (paxB2C + paxB2B) * v.ins;
+      const cost = air + land + ins + v.escort + v.etc;
+      const profit = net - cost;
+      const recvB2C = b2c - v.recv, recvB2B = ags.reduce((x, a) => x + Math.max(0, a.left), 0), commLeft = ags.reduce((x, a) => x + Math.max(0, a.commLeft), 0);
+      const supPaid = v.payAir + v.payLand * ex;
+      return { v, ex, ags, b2c, b2b, comm, sales, net, paxB2C, paxB2B, pax: paxB2C + paxB2B, seat, air, landUsd, land, ins, cost, profit, rate: sales ? profit / sales * 100 : 0,
+        recvB2C, recvB2B, supLeft: cost - supPaid, commLeft, airLeft: air - v.payAir, landLeftUsd: landUsd - v.payLand, status: s.done[e.id] ? '정산완료' : '정산중' };
+    };
+    const EV = BASE.map((e) => Object.assign({}, e, { c: calc(e) }));
+    const sum = (f) => EV.reduce((a, e) => a + f(e.c), 0);
+    const T = { b2c: sum((c) => c.b2c), b2b: sum((c) => c.b2b), comm: sum((c) => c.comm), sales: sum((c) => c.sales), net: sum((c) => c.net), cost: sum((c) => c.cost), profit: sum((c) => c.profit),
+      recvB2C: sum((c) => Math.max(0, c.recvB2C)), recvB2B: sum((c) => c.recvB2B), sup: sum((c) => Math.max(0, c.supLeft)), commLeft: sum((c) => c.commLeft) };
+    const thS = 'text-align: left; padding: 12px 12px; font-size: 13px; color: #5E5A52; white-space: nowrap';
+    const thR = thS + '; text-align: right';
+    const tdS = 'padding: 12px 12px; vertical-align: middle';
+    const tdR = tdS + '; text-align: right; white-space: nowrap';
+    const red = 'color: #A6462E', green = 'color: #24553A', purple = 'color: #5B3A7A';
+    const txt = (t, right, extra) => ({ t, isTxt: true, isBtn: false, badge: BADGE[t] || '', style: (right ? tdR : tdS) + (extra ? '; ' + extra : ''), go: () => {} });
+    const bt = (t, fn) => ({ t, isTxt: false, isBtn: true, badge: '', style: tdS, go: fn });
+    const msg = (m) => () => this.setState({ toast: m });
+    const nB2B = EV.reduce((a, e) => a + e.c.ags.filter((g) => g.left > 0 || g.commLeft > 0).length, 0);
+    const TABS = [['events', '행사별 정산', ''], ['b2c', '직판 (B2C) · 고객 입금', EV.filter((e) => e.c.recvB2C > 0).length + ''], ['b2b', '여행사 (B2B) · 커미션', nB2B ? nB2B + '' : ''], ['pay', '거래처 지급 (랜드·항공)', ''], ['cancel', '취소·환불 정산', ''], ['month', '월별 결산', '']];
+    const tabs = TABS.map((t) => {
+      const on = s.tab === t[0];
+      return { label: t[1], cur: on ? 'page' : 'false', badge: t[2] === '0' ? '' : t[2], badgeStyle: t[2] && t[2] !== '0' ? 'padding: 2px 8px; font-size: 12px; background: #D9C39A; color: #14181F; font-weight: 700' : 'display: none',
+        style: 'min-height: 44px; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 0 12px; border: 0; text-align: left; cursor: pointer; font-size: 15px; ' + (on ? 'background: #262C36; color: #D9C39A; font-weight: 700' : 'background: transparent; color: #E8E4DA'),
+        pick: () => this.setState({ tab: t[0], ev: null, toast: '' }) };
+    });
+    const open = (id) => () => this.setState({ ev: id, toast: '' });
+    const mk = (H) => H.map((h) => ({ t: h[0], style: h[1] ? thR : thS }));
+    const ft = (arr, from, to) => arr.map((t, i) => ({ t, style: (i >= from && i <= to ? tdR : tdS) + '; font-weight: 700' }));
+    let cols = [], rows = [], foot = [], note = '', title = '', csvRows = [];
+    if (s.tab === 'events') {
+      title = '행사별 정산 (직판 + 여행사)';
+      const H = [['행사', 0], ['출발일', 0], ['인원 직판/여행사', 1], ['직판 매출', 1], ['여행사 매출', 1], ['커미션', 1], ['순매출', 1], ['원가', 1], ['수익', 1], ['수익률', 1], ['상태', 0], ['', 0]];
+      cols = mk(H);
+      rows = EV.map((e) => ({ cells: [txt(e.name, false, 'font-weight: 700'), txt(e.dep), txt(e.c.paxB2C + ' / ' + e.c.paxB2B + '명', true), txt(won(e.c.b2c), true), txt(won(e.c.b2b), true, purple), txt('−' + won(e.c.comm), true, purple), txt(won(e.c.net), true),
+        txt(won(e.c.cost), true), txt(won(e.c.profit), true, e.c.profit < 0 ? red : green), txt(pct(e.c.rate), true), txt(e.c.status), bt('정산서', open(e.id))] }));
+      foot = ft(['합계', '', sum((c) => c.paxB2C) + ' / ' + sum((c) => c.paxB2B) + '명', won(T.b2c), won(T.b2b), '−' + won(T.comm), won(T.net), won(T.cost), won(T.profit), pct(T.sales ? T.profit / T.sales * 100 : 0), '', ''], 2, 9);
+      note = '순매출 = 직판 매출 + 여행사 매출 − 여행사 커미션. 수익 = 순매출 − 원가(항공·지상비·보험·인솔·기타). 수익률은 총매출 대비입니다.';
+      csvRows = [H.slice(0, 11).map((h) => h[0])].concat(EV.map((e) => [e.name, e.dep, e.c.paxB2C + '/' + e.c.paxB2B, Math.round(e.c.b2c), Math.round(e.c.b2b), Math.round(e.c.comm), Math.round(e.c.net), Math.round(e.c.cost), Math.round(e.c.profit), pct(e.c.rate), e.c.status]));
+    } else if (s.tab === 'b2c') {
+      title = '직판 (B2C) · 고객 입금 관리';
+      const H = [['행사', 0], ['출발일', 0], ['직판 인원', 1], ['받을 금액', 1], ['입금된 금액', 1], ['미수금', 1], ['잔금 마감', 0], ['상태', 0], ['', 0]];
+      cols = mk(H);
+      const due = { E1: '11.20', E2: '11.27', E3: '12.04', E4: '12.11' };
+      rows = EV.map((e) => { const left = Math.max(0, e.c.recvB2C); const st = e.c.b2c === 0 ? '해당없음' : left <= 0 ? '완납' : (e.id === 'E1' ? '연체' : '잔금대기');
+        return { cells: [txt(e.name, false, 'font-weight: 700'), txt(e.dep), txt(e.c.paxB2C + '명', true), txt(won(e.c.b2c), true), txt(won(e.c.v.recv), true), txt(won(left), true, left > 0 ? red : ''), txt(due[e.id] + ' (출발 30일 전)'), txt(st), bt('입금 등록', open(e.id))] }; });
+      foot = ft(['합계', '', sum((c) => c.paxB2C) + '명', won(T.b2c), won(sum((c) => c.v.recv)), won(T.recvB2C), '', '', ''], 2, 5);
+      note = '홈페이지·전화·방문으로 직접 받은 고객 예약입니다. 고객 예약별 입금 내역(예약금·잔금·추가금·환불)은 예약 관리 상세 화면과 연결됩니다.';
+      csvRows = [H.slice(0, 8).map((h) => h[0])].concat(rows.map((r) => r.cells.slice(0, 8).map((c) => c.t)));
+    } else if (s.tab === 'b2b') {
+      title = '여행사 (B2B) · 입금·커미션 정산';
+      const H = [['여행사', 0], ['행사', 0], ['인원', 1], ['판매액', 1], ['커미션율', 1], ['커미션', 1], ['정산 방식', 0], ['받을 금액', 1], ['입금액', 1], ['미수금', 1], ['커미션 지급', 0], ['', 0]];
+      cols = mk(H);
+      rows = [];
+      EV.forEach((e) => e.c.ags.forEach((g) => {
+        const cst = g.mode === 'net' ? '해당없음' : (g.commLeft <= 0 ? '지급완료' : '지급예정');
+        rows.push({ cells: [txt(g.name, false, 'font-weight: 700'), txt(e.name), txt(g.pax + '명', true), txt(won(g.gross), true), txt(pct(g.cm), true), txt(won(g.comm), true, purple), txt(g.mode === 'net' ? '넷 입금' : '총액 입금'),
+          txt(won(g.due), true), txt(won(g.rv), true), txt(won(Math.max(0, g.left)), true, g.left > 0 ? red : ''), txt(cst), bt('정산서', open(e.id))] });
+      }));
+      const all = []; EV.forEach((e) => e.c.ags.forEach((g) => all.push(g)));
+      foot = ft(['합계', '', all.reduce((a, g) => a + g.pax, 0) + '명', won(T.b2b), '', won(T.comm), '', won(all.reduce((a, g) => a + g.due, 0)), won(all.reduce((a, g) => a + g.rv, 0)), won(T.recvB2B), '미지급 ' + won(T.commLeft), ''], 2, 9);
+      note = '넷 입금: 여행사가 판매가에서 커미션을 뺀 금액만 보냄 → 커미션 따로 지급 없음. 총액 입금: 여행사가 판매가 전액을 보내고, 상현투어가 정산 후 커미션을 지급. 여행사별 기본 커미션율은 관리자 › 거래 여행사(B2B)에서 정합니다.';
+      csvRows = [H.slice(0, 11).map((h) => h[0])].concat(rows.map((r) => r.cells.slice(0, 11).map((c) => c.t)));
+    } else if (s.tab === 'pay') {
+      title = '거래처 지급 관리 (랜드사·항공사)';
+      const H = [['거래처', 0], ['구분', 0], ['행사', 0], ['지급할 금액', 1], ['지급한 금액', 1], ['남은 금액', 1], ['지급 예정일', 0], ['상태', 0], ['', 0]];
+      cols = mk(H);
+      const st = (left, total) => left <= 0 ? '지급완료' : (left < total ? '일부지급' : '지급예정');
+      rows = [];
+      EV.forEach((e) => {
+        rows.push({ cells: [txt(e.land, false, 'font-weight: 700'), txt('지상비 (USD)'), txt(e.name), txt(usd(e.c.landUsd) + ' · ' + won(e.c.land), true), txt(usd(e.c.v.payLand), true), txt(usd(Math.max(0, e.c.landLeftUsd)), true, e.c.landLeftUsd > 0 ? red : ''), txt('출발 [0]일 전'), txt(st(e.c.landLeftUsd, e.c.landUsd)), bt('송금 등록', open(e.id))] });
+        rows.push({ cells: [txt(e.air, false, 'font-weight: 700'), txt('항공 좌석'), txt(e.name), txt(won(e.c.air), true), txt(won(e.c.v.payAir), true), txt(won(Math.max(0, e.c.airLeft)), true, e.c.airLeft > 0 ? red : ''), txt('[계약 조건]'), txt(st(e.c.airLeft, e.c.air)), bt('지급 등록', open(e.id))] });
+      });
+      foot = ft(['합계 (원화 환산)', '', '', won(sum((c) => c.air + c.land)), won(sum((c) => c.v.payAir + c.v.payLand * c.ex)), won(sum((c) => Math.max(0, c.airLeft) + Math.max(0, c.landLeftUsd) * c.ex)), '', '', ''], 3, 5);
+      note = '지상비는 달러로 관리하고 송금하는 날 환율로 원화를 확정합니다. 송금 증빙(송금확인서·인보이스)은 행사별로 첨부해 보관합니다. 여행사 커미션 지급은 "여행사 (B2B)" 메뉴에서 관리합니다.';
+      csvRows = [H.slice(0, 8).map((h) => h[0])].concat(rows.map((r) => r.cells.slice(0, 8).map((c) => c.t)));
+    }
+    const isList = !s.ev && ['events', 'b2c', 'b2b', 'pay'].indexOf(s.tab) >= 0;
+    let head = [], blocks = [], result = [], bal = [], ev = null;
+    if (s.ev) {
+      ev = EV.find((e) => e.id === s.ev);
+      const c = ev.c, v = c.v;
+      title = ev.name + ' 정산서';
+      const setF = (k) => (e) => { const n = Number(e && e.target ? e.target.value : e) || 0; const ed = Object.assign({}, this.state.edits); ed[ev.id] = Object.assign({}, ed[ev.id] || {}, { [k]: n }); this.setState({ edits: ed }); };
+      const fld = (k, label, hint, calcText) => ({ id: 'f-' + k, label, hint: hint || '', val: String(k === 'ex' ? c.ex : v[k]), set: setF(k), calc: calcText || '' });
+      head = [['행사', ev.name], ['출발일', ev.dep], ['총 인원', c.pax + '명 (직판 ' + c.paxB2C + ' · 여행사 ' + c.paxB2B + ')'], ['랜드사', ev.land], ['항공', ev.air], ['약관', ev.name.indexOf('무안') === 0 ? '특별약관 (전세기)' : '표준약관']].map((x) => ({ k: x[0], v: x[1] }));
+      const agF = [];
+      c.ags.forEach((g) => {
+        agF.push(fld(g.k + 'pa', g.name + ' 성인 인원', '명 · ' + (g.mode === 'net' ? NET : GROSS)));
+        agF.push(fld(g.k + 'pc', g.name + ' 아동 인원', '명', '판매액 ' + won(g.gross)));
+        agF.push(fld(g.k + 'cm', g.name + ' 커미션율', '% · 판매가 기준', '커미션 ' + won(g.comm)));
+        agF.push(fld(g.k + 'rv', g.name + ' 입금액', '원 · 받을 금액 ' + won(g.due), '미수금 ' + won(Math.max(0, g.left))));
+        if (g.mode === 'gross') agF.push(fld(g.k + 'cp', g.name + ' 커미션 지급액', '원', '남은 커미션 ' + won(Math.max(0, g.commLeft))));
+      });
+      blocks = [
+        { title: '① 직판 (B2C) 매출', total: won(c.b2c), fields: [
+          fld('sa', '성인 1인 판매가', '원 · 직판·여행사 공통'), fld('sc', '아동 1인 판매가', '원 · 공통'), fld('si', '유아 1인 요금', '원'),
+          fld('pa', '직판 성인 인원', '명', '소계 ' + won(v.pa * v.sa)), fld('pc', '직판 아동 인원', '명', '소계 ' + won(v.pc * v.sc)), fld('pi', '직판 유아 인원', '명 (좌석 없음)', '소계 ' + won(v.pi * v.si)),
+          fld('extra', '추가 매출', '싱글 차지·객실 업그레이드 등'), fld('recv', '고객 입금 합계', '원 · 예약금+잔금', '직판 미수금 ' + won(Math.max(0, c.recvB2C))) ] },
+        { title: '② 여행사 (B2B) 매출 · 커미션', total: won(c.b2b) + ' / 커미션 −' + won(c.comm), fields: agF.length ? agF : [] , empty: !agF.length },
+        { title: '③ 원가 (랜드사·항공사 등)', total: won(c.cost), fields: [
+          fld('airc', '항공 1인 원가', '원 · 좌석 ' + c.seat + '석', '항공 합계 ' + won(c.air)),
+          fld('landc', '지상비 1인', '달러(USD) · 랜드사', '지상비 ' + usd(c.landUsd)),
+          fld('ex', '적용 환율', '원/달러 · 송금일 기준', '지상비 원화 ' + won(c.land)),
+          fld('ins', '여행자보험 1인', '원 · ' + c.pax + '명', '보험 합계 ' + won(c.ins)),
+          fld('escort', '인솔자 경비', '원 · 항공·숙박·출장비'), fld('etc', '기타 경비', '원 · 설명회·인쇄물·공항 수송 등'),
+          fld('payAir', '항공사 지급액', '원', '남은 금액 ' + won(Math.max(0, c.airLeft))), fld('payLand', '랜드사 송금액', '달러(USD)', '남은 금액 ' + usd(Math.max(0, c.landLeftUsd))) ] }
+      ];
+      if (!agF.length) blocks[1].fields = [{ id: 'f-none', label: '이 행사는 여행사 예약이 없습니다', hint: '예약 관리에서 예약 경로를 "여행사"로 등록하면 여기에 나타납니다', val: '0', set: () => {}, calc: '' }];
+      result = [['직판 매출', won(c.b2c), ''], ['여행사 매출', won(c.b2b), ''], ['여행사 커미션', '−' + won(c.comm), 'color: #C9B3E0'], ['순매출', won(c.net), ''], ['원가 합계', '−' + won(c.cost), ''], ['수익', won(c.profit), c.profit < 0 ? 'color: #F0A08C' : 'color: #D9C39A; font-size: 20px'], ['수익률 (총매출 대비)', pct(c.rate), ''], ['1인당 수익', won(c.pax ? c.profit / c.pax : 0), '']].map((x) => ({ k: x[0], v: x[1], color: x[2] }));
+      const rl = Math.max(0, c.recvB2C) + c.recvB2B, pl = Math.max(0, c.supLeft) + c.commLeft;
+      bal = [{ k: '받을 돈 (고객·여행사)', v: won(rl), sub: '직판 ' + won(Math.max(0, c.recvB2C)) + ' · 여행사 ' + won(c.recvB2B), color: rl > 0 ? 'color: #F0A08C' : 'color: #9FD3AE' },
+             { k: '줄 돈 (거래처·커미션)', v: won(pl), sub: '거래처 ' + won(Math.max(0, c.supLeft)) + ' · 커미션 ' + won(c.commLeft), color: pl > 0 ? 'color: #F0A08C' : 'color: #9FD3AE' }];
+    }
+    const cv = s.c;
+    const TERM = {
+      special: { label: '특별약관 (무안 전세기)', tiers: [[60, '출발 60일 전까지', 'perPax', 20000], [30, '59일 ~ 30일 전', 'deposit', 0], [20, '29일 ~ 20일 전', 'rate', 30], [10, '19일 ~ 10일 전', 'rate', 60], [1, '9일 ~ 1일 전', 'rate', 80], [0, '출발 당일', 'rate', 100]] },
+      standard: { label: '표준약관', tiers: [[30, '출발 30일 전까지', 'rate', 0], [20, '29일 ~ 20일 전', 'rate', 10], [10, '19일 ~ 10일 전', 'rate', 15], [8, '9일 ~ 8일 전', 'rate', 20], [1, '7일 ~ 1일 전', 'rate', 30], [0, '출발 당일', 'rate', 50]] }
+    };
+    const tm = TERM[s.term];
+    const tier = tm.tiers.find((t) => cv.days >= t[0]) || tm.tiers[tm.tiers.length - 1];
+    const total = cv.fare * cv.pax;
+    const fee = tier[2] === 'perPax' ? tier[3] * cv.pax : tier[2] === 'deposit' ? cv.deposit * cv.pax : total * tier[3] / 100;
+    const descT = (t) => t[2] === 'perPax' ? '1인 ' + won(t[3]) + ' (계약금 환불)' : t[2] === 'deposit' ? '계약금 환불 불가' : (t[3] === 0 ? '계약금 전액 환급' : '여행요금의 ' + t[3] + '%');
+    const setC = (k) => (e) => { const n = Number(e && e.target ? e.target.value : e) || 0; this.setState({ c: Object.assign({}, this.state.c, { [k]: n }) }); };
+    const cfld = (k, label, hint) => ({ id: 'c-' + k, label, hint, val: String(cv[k]), set: setC(k) });
+    const isB2B = s.ch === 'b2b';
+    const cfields = [cfld('fare', '1인 여행요금 (판매가)', '원'), cfld('pax', '취소 인원', '명'), cfld('deposit', '1인 계약금', '원'), cfld('paid', isB2B ? '여행사에서 받은 금액' : '고객에게 받은 금액', '원'), cfld('days', '출발까지 남은 날', '일 (당일은 0)')];
+    if (isB2B) cfields.push(cfld('comm', '여행사 커미션율', '% · 취소 수수료에 대한 커미션'));
+    const feeComm = isB2B ? fee * cv.comm / 100 : 0;
+    const refund = cv.paid - fee + feeComm;
+    const cres = [{ k: '여행요금 합계', v: won(total), color: '' }, { k: '취소 수수료', v: won(fee), color: 'color: #F0A08C' }];
+    if (isB2B) cres.push({ k: '수수료에 대한 여행사 커미션', v: '+' + won(feeComm), color: 'color: #C9B3E0' });
+    cres.push({ k: '받은 금액', v: won(cv.paid), color: '' }, { k: (refund >= 0 ? (isB2B ? '여행사에 돌려줄 금액' : '고객에게 돌려줄 금액') : '더 받을 금액'), v: won(Math.abs(refund)), color: 'color: #D9C39A; font-size: 20px' });
+    const byMonth = {};
+    EV.forEach((e) => { (byMonth[e.month] = byMonth[e.month] || []).push(e); });
+    const mSales = Object.keys(byMonth).map((m) => byMonth[m].reduce((a, e) => a + e.c.sales, 0));
+    const maxSales = Math.max.apply(null, mSales.concat([1]));
+    const months = Object.keys(byMonth).map((m) => {
+      const L = byMonth[m]; const g = (f) => L.reduce((a, e) => a + f(e.c), 0);
+      const bar = (n, col) => 'height: 10px; background: ' + col + '; width: ' + Math.max(0, Math.round(n / maxSales * 100)) + '%';
+      const sa = g((c) => c.sales), pr = g((c) => c.profit);
+      return { label: m, bars: [{ k: '직판 (B2C) 매출', v: won(g((c) => c.b2c)), bar: bar(g((c) => c.b2c), '#1F4C7A') }, { k: '여행사 (B2B) 매출', v: won(g((c) => c.b2b)), bar: bar(g((c) => c.b2b), '#5B3A7A') },
+        { k: '여행사 커미션', v: won(g((c) => c.comm)), bar: bar(g((c) => c.comm), '#C9B3E0') }, { k: '원가', v: won(g((c) => c.cost)), bar: bar(g((c) => c.cost), '#8A867E') },
+        { k: '수익', v: won(pr) + ' (' + pct(sa ? pr / sa * 100 : 0) + ')', bar: bar(pr, '#D9C39A') }],
+        sub: '행사 ' + L.length + '건 · 여행객 ' + g((c) => c.pax) + '명 (직판 ' + g((c) => c.paxB2C) + ' · 여행사 ' + g((c) => c.paxB2B) + ')' };
+    });
+    const isSheet = !!s.ev, isCancel = s.tab === 'cancel' && !s.ev, isMonth = s.tab === 'month' && !s.ev;
+    if (isCancel) title = '취소·환불 정산';
+    if (isMonth) title = '월별 결산 (직판·여행사 구분)';
+    const tabName = (TABS.find((t) => t[0] === s.tab) || TABS[0])[1];
+    const KS = 'margin-top: 6px; font-size: 24px; font-weight: 700; ', DS = 'margin: 0; padding: 11px 0; border-bottom: 1px solid #2E3540; text-align: right; font-weight: 700; ', BS = 'margin-top: 4px; font-size: 18px; font-weight: 700; ';
+    [result, cres].forEach((L) => L.forEach((r) => { r.color = DS + (r.color || ''); }));
+    bal.forEach((r) => { r.color = BS + r.color; });
+    return {
+      tabs, title, crumb: '관리자 › 정산 관리 › ' + tabName + (isSheet ? ' › 정산서' : ''),
+      hasBack: isSheet, back: () => this.setState({ ev: null }),
+      toast: !!s.toast, toastText: s.toast, closeToast: () => this.setState({ toast: '' }),
+      showKpi: !isSheet && !isCancel,
+      kpis: [{ label: '직판 (B2C) 매출', v: won(T.b2c), sub: '미수금 ' + won(T.recvB2C), color: '' }, { label: '여행사 (B2B) 매출', v: won(T.b2b), sub: '커미션 ' + won(T.comm) + ' · 미수금 ' + won(T.recvB2B), color: purple },
+             { label: '전체 수익', v: won(T.profit), sub: '순매출 ' + won(T.net) + ' · 수익률 ' + pct(T.sales ? T.profit / T.sales * 100 : 0), color: green },
+             { label: '줄 돈 (거래처·커미션)', v: won(T.sup + T.commLeft), sub: '거래처 ' + won(T.sup) + ' · 커미션 ' + won(T.commLeft), color: red }].map((k) => Object.assign(k, { color: KS + k.color })),
+      isList, cols, rows, foot, note,
+      csv: () => {
+        try {
+          const text = '﻿' + csvRows.map((r) => r.map((x) => '"' + String(x).replace(/"/g, '""') + '"').join(',')).join('\n');
+          const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' })); a.download = '상현투어_' + tabName + '.csv'; document.body.appendChild(a); a.click(); a.remove();
+        } catch (e) { this.setState({ toast: '내려받기는 실제 제작 단계에서 연결됩니다.' }); }
+      },
+      print: () => { try { window.print(); } catch (e) {} },
+      isSheet, head, blocks, result, bal,
+      resetSheet: () => { const ed = Object.assign({}, this.state.edits); delete ed[s.ev]; this.setState({ edits: ed }); },
+      closeLabel: ev && s.done[ev.id] ? '정산 완료 취소' : '정산 확정',
+      closeSheet: () => { const d = Object.assign({}, this.state.done); d[s.ev] = !d[s.ev]; this.setState({ done: d, toast: d[s.ev] ? '정산을 확정했습니다. (시안 화면이라 실제 저장은 되지 않습니다)' : '정산 확정을 취소했습니다.' }); },
+      isCancel,
+      chans: [['b2c', '직판 (B2C) 고객'], ['b2b', '여행사 (B2B) 부킹']].map((x) => ({ label: x[1], on: s.ch === x[0] ? 'true' : 'false', pick: () => this.setState({ ch: x[0] }),
+        style: 'flex: 1 1 0; min-height: 44px; padding: 0 12px; font-size: 14px; font-weight: 700; cursor: pointer; ' + (s.ch === x[0] ? 'background: #14181F; color: #D9C39A; border: 1px solid #14181F' : 'background: #FFFFFF; color: #14181F; border: 1px solid #CFC8B8') })),
+      terms: Object.keys(TERM).map((k) => ({ label: TERM[k].label, on: s.term === k ? 'true' : 'false', pick: () => this.setState({ term: k }),
+        style: 'flex: 1 1 0; min-height: 44px; padding: 0 12px; font-size: 14px; font-weight: 700; cursor: pointer; ' + (s.term === k ? 'background: #14181F; color: #D9C39A; border: 1px solid #14181F' : 'background: #FFFFFF; color: #14181F; border: 1px solid #CFC8B8') })),
+      cfields,
+      cRule: tm.label + ' · ' + tier[1] + ' → ' + descT(tier),
+      cres,
+      cNote: isB2B ? '여행사 예약 취소: 환불금은 여행사로 보내고, 여행사가 고객에게 환불합니다. 취소 수수료에 대한 커미션 지급 여부는 여행사 계약 조건에 따릅니다 (커미션율 0으로 넣으면 지급 안 함).' : '직판 예약 취소: 환불금은 고객 계좌로 보냅니다.',
+      cSave: msg('환불 처리를 등록했습니다. 예약 상태는 "취소", ' + (isB2B ? '여행사 정산' : '고객 입금') + ' 내역에 반영됩니다. (시안)'),
+      cTableTitle: tm.label + ' 취소 수수료 기준',
+      ctable: tm.tiers.map((t) => ({ k: t[1], v: descT(t), style: t === tier ? 'background: #FAF3E3' : '' })),
+      isMonth, months,
+      flow: ['상담 · 여행사 부킹 접수', '예약 (직판/여행사 구분)', '수배 (항공·랜드사)', '입금 확인 (고객·여행사)', '송출 (출발)', '행사 정산 (커미션 포함)', '월별 결산'].map((t, i) => ({ n: String(i + 1).padStart(2, '0'), t }))
+    };
+  }
+}
+</script>
+</body>
+</html>
