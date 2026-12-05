@@ -397,7 +397,7 @@ input,select,textarea,button{font:inherit}
 class Component extends DCLogic {
   constructor(p) { super(p); this.state = { dep: 'muan', month: 0, sent: false, playing: true }; }
   renderVals() {
-    const IMG = { danang: '/_blob/d5fa25c9cc4ae90d79e148a6c800391e', pattaya: '/_blob/8ffd94f2064cbc2b428a9f669d890323', laos: '/_blob/973f091f9b3607aacaefe76a769723e2', halong: '/_blob/40b419b918bc852af2efbb257cdab09a', vungtau: '/_blob/9c4701401bab2478da4553cedd6ffedb', golf: '/_blob/5d35ef228b87ebe79296efeff02f5e60', watarun: '/_blob/49f853c89f9791e484377dc5ee161fca' };
+    const IMG = { danang: '/_blob/d5fa25c9cc4ae90d79e148a6c800391e', pattaya: '/_blob/8ffd94f2064cbc2b428a9f669d890323', laos: '/_blob/973f091f9b3607aacaefe76a769723e2', halong: '/_blob/40b419b918bc852af2efbb257cdab09a', vungtau: '/_blob/9c4701401bab2478da4553cedd6ffedb', golf: '/_blob/5d35ef228b87ebe79296efeff02f5e60', watarun: '/_blob/49f853c89f9791e484377dc5ee161fca', nhatrang: '/_blob/2ca50027e9988f4c5b3bc2952008b5a7' };
     const ok ='padding: 4px 10px; font-size: 12px; font-weight: 700; background: #E5EEE7; color: #24553A';
     const few = 'padding: 4px 10px; font-size: 12px; font-weight: 700; background: #F6E7D2; color: #7A4A12';
     const done = 'padding: 4px 10px; font-size: 12px; font-weight: 700; background: #ECEAE5; color: #5E5A52';
@@ -444,7 +444,7 @@ class Component extends DCLogic {
         { city: '다낭', dep: '무안출발', days: '3박 5일', title: '다낭 고품격 노팁·노옵션', note: 'QH 뱀부항공 · 나로드 호텔', badge: '노팁·노옵션', bg: '#2C5A70', price: '1,199,000', img: IMG.danang, alt: '다낭 바나힐 골든브릿지' },
         { city: '방콕·파타야', dep: '무안출발', days: '4박 6일', title: '방콕·파타야 고품격', note: '7C 제주항공 · 파타야 5성 3박', badge: '고품격', bg: '#5E4470', price: '1,439,000', img: IMG.watarun, alt: '방콕 왓아룬 사원' },
         { city: '라오스', dep: '무안출발', days: '3박 5일', title: '블루라군·카약킹 고품격', note: 'QV 라오항공 · 5성 호텔', badge: '고품격', bg: '#2A6468', price: '1,249,000', img: IMG.laos, alt: '방비엥 블루라군' },
-        { city: '나트랑', dep: '무안출발', days: '3박 5일', title: '호핑투어 + 사막투어 + 머드온천', note: '5성 호텔 또는 동급', badge: '호핑+사막', bg: '#3C6650', price: '[상품가]', img: '', alt: '' },
+        { city: '나트랑', dep: '무안출발', days: '3박 5일', title: '호핑투어 + 사막투어 + 머드온천', note: '5성 호텔 또는 동급', badge: '호핑+사막', bg: '#3C6650', price: '[상품가]', img: IMG.nhatrang, alt: '나트랑 해변' },
         { city: '하노이·하롱', dep: '출발지 [공항]', days: '3박 5일', title: '하노이·하롱베이 리피터', note: '[항공사] · [호텔]', badge: '리피터', bg: '#4A5A35', price: '[상품가]', img: IMG.halong, alt: '하롱베이 유람선' },
         { city: '호치민·붕따우', dep: '출발지 [공항]', days: '3박 5일', title: '미토·구찌·붕따우 + 마사지', note: '[항공사] · [호텔]', badge: '마사지 포함', bg: '#6E5624', price: '[상품가]', img: IMG.vungtau, alt: '붕따우 해변' }
       ].map((c) => Object.assign(c, { hasImg: !!c.img })),

@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>상현투어 관리자</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F2F0EB}
+a{color:#14181F;text-decoration:none}a:hover{color:#7E6230}
+.serif{font-family:'Noto Serif KR',serif}
+input,select,textarea,button{font:inherit}
+</style>
+</helmet>
+<div style="font-family: 'Noto Sans KR', system-ui, sans-serif; color: #14181F; background: #F2F0EB; min-height: 100vh">
+
+<sc-if value="{{loggedOut}}" hint-placeholder-val="{{ false }}">
+<div style="min-height: 760px; display: flex; align-items: center; justify-content: center; padding: 24px; background: #14181F">
+<form onSubmit="{{login}}" style="width: 100%; max-width: 400px; background: #FFFFFF; padding: 40px; display: flex; flex-direction: column; gap: 14px">
+<div class="serif" style="font-size: 26px; font-weight: 900">상현투어</div>
+<div style="font-size: 15px; color: #5E5A52">관리자 로그인</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">아이디<input type="text" autocomplete="username" style="min-height: 48px; padding: 0 12px; border: 1px solid #CFC8B8; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">비밀번호<input type="password" autocomplete="current-password" style="min-height: 48px; padding: 0 12px; border: 1px solid #CFC8B8; font-weight: 400"></label>
+<button type="submit" style="min-height: 52px; border: 0; background: #14181F; color: #D9C39A; font-weight: 700; cursor: pointer">로그인</button>
+</form>
+</div>
+</sc-if>
+
+<sc-if value="{{loggedIn}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh">
+
+<aside style="flex: 1 1 220px; max-width: 100%; background: #14181F; color: #FFFFFF; padding: 22px 14px; box-sizing: border-box">
+<div style="padding: 0 10px 18px; border-bottom: 1px solid #2E3540"><div class="serif" style="font-size: 22px; font-weight: 900">상현투어</div><div style="font-size: 12px; color: #D9C39A; margin-top: 2px">관리자 페이지</div></div>
+<nav aria-label="관리 메뉴" style="margin-top: 14px; display: flex; flex-direction: column; gap: 2px">
+<sc-for list="{{menu}}" as="m" hint-placeholder-count="10">
+<button type="button" onClick="{{m.pick}}" aria-current="{{m.cur}}" style="{{m.style}}"><span>{{m.label}}</span><span style="{{m.badgeStyle}}">{{m.badge}}</span></button>
+</sc-for>
+</nav>
+<div style="margin-top: 20px; padding: 14px 10px 0; border-top: 1px solid #2E3540; display: flex; flex-direction: column; gap: 4px; font-size: 14px">
+<a href="Main.dc.html" style="padding: 10px 0; color: #C9CCD3">홈페이지 보기 ↗</a>
+<button type="button" onClick="{{logout}}" style="min-height: 44px; text-align: left; border: 0; background: transparent; color: #C9CCD3; cursor: pointer; padding: 0">로그아웃</button>
+</div>
+</aside>
+
+<main style="flex: 999 1 720px; min-width: 0; padding: 28px 32px 60px; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+<div><div style="font-size: 13px; color: #5E5A52">관리자 › {{title}}</div><h1 style="margin: 4px 0 0; font-size: 26px; font-weight: 700">{{title}}</h1></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<label style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; background: #FFFFFF; border: 1px solid #DDD7CA"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5E5A52" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input type="search" placeholder="이름·연락처·상품명 검색" aria-label="검색" style="border: 0; min-width: 0; width: 200px"></label>
+<sc-if value="{{showAdd}}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{add}}" style="min-height: 44px; padding: 0 18px; border: 0; background: #14181F; color: #D9C39A; font-weight: 700; cursor: pointer">{{addLabel}}</button>
+</sc-if>
+</div>
+</div>
+
+<sc-if value="{{toast}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="margin-top: 16px; padding: 14px 18px; background: #E5EEE7; color: #24553A; font-weight: 700; display: flex; justify-content: space-between; gap: 12px; align-items: center">{{toastText}}<button type="button" onClick="{{closeToast}}" style="min-height: 36px; border: 0; background: transparent; color: #24553A; cursor: pointer">닫기</button></div>
+</sc-if>
+
+<sc-if value="{{isDash}}" hint-placeholder-val="{{ true }}">
+<div style="margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="4">
+<button type="button" onClick="{{k.go}}" style="text-align: left; background: #FFFFFF; border: 1px solid #DDD7CA; padding: 20px; cursor: pointer"><div style="font-size: 14px; color: #5E5A52">{{k.label}}</div><div class="serif" style="margin-top: 6px; font-size: 32px; font-weight: 700">{{k.v}}</div><div style="margin-top: 4px; font-size: 13px; color: #7E6230; font-weight: 700">{{k.link}} →</div></button>
+</sc-for>
+</div>
+<div style="margin-top: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px">
+<div style="background: #FFFFFF; border: 1px solid #DDD7CA; padding: 22px">
+<h2 style="margin: 0; font-size: 18px">오늘 할 일</h2>
+<ul style="margin: 12px 0 0; padding: 0; list-style: none">
+<sc-for list="{{todos}}" as="t" hint-placeholder-count="5">
+<li style="border-bottom: 1px solid #EFEBE2"><label style="display: flex; gap: 12px; align-items: center; min-height: 48px; font-size: 15px"><input type="checkbox" checked="{{t.done}}" onChange="{{t.toggle}}" style="width: 20px; height: 20px"><span style="{{t.style}}">{{t.t}}</span></label></li>
+</sc-for>
+</ul>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DDD7CA; padding: 22px">
+<h2 style="margin: 0; font-size: 18px">다가오는 출발</h2>
+<ul style="margin: 12px 0 0; padding: 0; list-style: none">
+<sc-for list="{{upcoming}}" as="u" hint-placeholder-count="4">
+<li style="display: flex; justify-content: space-between; gap: 10px; padding: 13px 0; border-bottom: 1px solid #EFEBE2; font-size: 15px"><span><b>{{u.d}}</b> · {{u.t}}</span><span style="color: #5E5A52">{{u.n}}</span></li>
+</sc-for>
+</ul>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isTable}}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{hasFilters}}" hint-placeholder-val="{{ true }}">
+<div role="tablist" aria-label="상태 필터" style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="5">
+<button type="button" role="tab" aria-selected="{{f.on}}" onClick="{{f.pick}}" style="{{f.style}}">{{f.label}}</button>
+</sc-for>
+</div>
+</sc-if>
+<div style="margin-top: 14px; background: #FFFFFF; border: 1px solid #DDD7CA; overflow-x: auto">
+<table style="width: 100%; min-width: 760px; border-collapse: collapse; font-size: 14px">
+<thead><tr style="background: #F7F5F0; text-align: left">
+<sc-for list="{{cols}}" as="c" hint-placeholder-count="6"><th scope="col" style="padding: 13px 14px; font-weight: 700; color: #3D3A34; white-space: nowrap">{{c}}</th></sc-for>
+</tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+<tr style="border-top: 1px solid #EFEBE2">
+<sc-for list="{{r.cells}}" as="x" hint-placeholder-count="6"><td style="padding: 12px 14px; vertical-align: middle"><span style="{{x.s}}">{{x.t}}</span></td></sc-for>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<div style="margin-top: 10px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 13px; color: #5E5A52"><span>{{note}}</span><span>엑셀 다운로드 · 인쇄</span></div>
+</sc-if>
+
+<sc-if value="{{isForm}}" hint-placeholder-val="{{ false }}">
+<form onSubmit="{{save}}" style="margin-top: 20px; display: flex; flex-direction: column; gap: 18px">
+<div style="background: #FFFFFF; border: 1px solid #DDD7CA; padding: 24px">
+<h2 style="margin: 0; font-size: 18px">기본 정보</h2>
+<div style="margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
+<label style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">상품명<input required type="text" placeholder="무안출발 다낭 3박 5일 고품격 노팁·노옵션" style="min-height: 46px; padding: 0 12px; border: 1px solid #CFC8B8; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">국가·지역<select style="min-height: 46px; padding: 0 10px; border: 1px solid #CFC8B8; background: #FFFFFF; font-weight: 400"><option>베트남</option><option>태국</option><option>라오스</option><option>일본</option><option>중국</option><option>필리핀</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">출발 공항<select style="min-height: 46px; padding: 0 10px; border: 1px solid #CFC8B8; background: #FFFFFF; font-weight: 400"><option>무안</option><option>청주</option><option>김해</option><option>대구</option><option>인천</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">기간<input type="text" placeholder="3박 5일" style="min-height: 46px; padding: 0 12px; border: 1px solid #CFC8B8; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">항공사<input type="text" placeholder="QH 뱀부항공" style="min-height: 46px; padding: 0 12px; border: 1px solid #CFC8B8; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">호텔<input type="text" placeholder="나로드 호텔" style="min-height: 46px; padding: 0 12px; border: 1px solid #CFC8B8; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">표시 뱃지<select style="min-height: 46px; padding: 0 10px; border: 1px solid #CFC8B8; background: #FFFFFF; font-weight: 400"><option>노팁·노옵션</option><option>고품격</option><option>특가</option><option>마감임박</option><option>없음</option></select></label>
+</div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DDD7CA; padding: 24px">
+<h2 style="margin: 0; font-size: 18px">요금 · 조건</h2>
+<div style="margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">성인 요금 (원)<input type="number" placeholder="1199000" style="min-height: 46px; padding: 0 12px; border: 1px solid #CFC8B8; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">아동 요금 (원)<input type="number" style="min-height: 46px; padding: 0 12px; border: 1px solid #CFC8B8; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">유아 요금 (원)<input type="number" style="min-height: 46px; padding: 0 12px; border: 1px solid #CFC8B8; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">최소 출발 인원<input type="number" placeholder="10" style="min-height: 46px; padding: 0 12px; border: 1px solid #CFC8B8; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">쇼핑 횟수<input type="number" placeholder="0" style="min-height: 46px; padding: 0 12px; border: 1px solid #CFC8B8; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">싱글 차지 (원)<input type="number" style="min-height: 46px; padding: 0 12px; border: 1px solid #CFC8B8; font-weight: 400"></label>
+</div>
+<div style="margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">포함 사항<textarea rows="4" placeholder="항공료, 호텔, 식사, 가이드, 여행자보험…" style="padding: 10px 12px; border: 1px solid #CFC8B8; font-weight: 400"></textarea></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">불포함 사항<textarea rows="4" placeholder="개인경비, 매너팁, 싱글차지…" style="padding: 10px 12px; border: 1px solid #CFC8B8; font-weight: 400"></textarea></label>
+</div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DDD7CA; padding: 24px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px"><h2 style="margin: 0; font-size: 18px">일자별 일정</h2><button type="button" onClick="{{addDay}}" style="min-height: 40px; padding: 0 14px; border: 1px dashed #7E6230; background: #FFFFFF; color: #7E6230; font-weight: 700; cursor: pointer">+ 일차 추가</button></div>
+<div style="margin-top: 14px; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{dayRows}}" as="d" hint-placeholder-count="3">
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; padding: 12px; background: #F7F5F0">
+<b style="flex: 0 0 60px; padding-top: 12px">{{d.n}}일차</b>
+<input type="text" aria-label="{{d.titleLabel}}" placeholder="일정 제목" style="flex: 1 1 200px; min-height: 44px; padding: 0 12px; border: 1px solid #CFC8B8">
+<input type="text" aria-label="{{d.mealLabel}}" placeholder="식사 (조/중/석)" style="flex: 0 1 150px; min-height: 44px; padding: 0 12px; border: 1px solid #CFC8B8">
+<input type="text" aria-label="{{d.hotelLabel}}" placeholder="숙박" style="flex: 0 1 150px; min-height: 44px; padding: 0 12px; border: 1px solid #CFC8B8">
+<textarea rows="2" aria-label="{{d.descLabel}}" placeholder="관광지와 일정 설명" style="flex: 1 1 100%; padding: 10px 12px; border: 1px solid #CFC8B8"></textarea>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DDD7CA; padding: 24px; display: flex; flex-wrap: wrap; gap: 18px; align-items: center">
+<label style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">대표 사진 (여러 장 가능)<input type="file" accept="image/*" multiple style="min-height: 46px; padding: 8px; border: 1px dashed #CFC8B8; font-weight: 400"></label>
+<label style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">일정표 파일 (한글·엑셀·PDF)<input type="file" accept=".hwp,.hwpx,.xlsx,.pdf" style="min-height: 46px; padding: 8px; border: 1px dashed #CFC8B8; font-weight: 400"></label>
+<label style="flex: 0 0 auto; display: flex; gap: 10px; align-items: center; min-height: 44px; font-weight: 700"><input type="checkbox" checked style="width: 20px; height: 20px">홈페이지에 노출</label>
+<label style="flex: 0 0 auto; display: flex; gap: 10px; align-items: center; min-height: 44px; font-weight: 700"><input type="checkbox" style="width: 20px; height: 20px">메인 시그니처에 표시</label>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end">
+<button type="button" onClick="{{cancelForm}}" style="min-height: 52px; padding: 0 24px; border: 1px solid #CFC8B8; background: #FFFFFF; cursor: pointer">취소</button>
+<button type="submit" style="min-height: 52px; padding: 0 32px; border: 0; background: #14181F; color: #D9C39A; font-weight: 700; cursor: pointer">상품 저장</button>
+</div>
+</form>
+</sc-if>
+
+<sc-if value="{{isSettings}}" hint-placeholder-val="{{ false }}">
+<form onSubmit="{{save}}" style="margin-top: 20px; background: #FFFFFF; border: 1px solid #DDD7CA; padding: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px">
+<sc-for list="{{settings}}" as="s" hint-placeholder-count="10">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">{{s.label}}<input type="text" placeholder="{{s.ph}}" style="min-height: 46px; padding: 0 12px; border: 1px solid #CFC8B8; font-weight: 400"></label>
+</sc-for>
+<button type="submit" style="grid-column: 1 / -1; justify-self: end; min-height: 52px; padding: 0 32px; border: 0; background: #14181F; color: #D9C39A; font-weight: 700; cursor: pointer">설정 저장</button>
+</form>
+</sc-if>
+
+</main>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { menu: 'dash', filter: 0, form: false, toast: '', loggedIn: true, todos: [false, false, false, false, false], days: 5 };
+  }
+  renderVals() {
+    const s = this.state;
+    const B = (bg, fg) => 'display: inline-block; padding: 3px 10px; font-size: 12px; font-weight: 700; background: ' + bg + '; color: ' + fg;
+    const ST = {
+      '신규': B('#E3ECF6', '#1F4C7A'), '상담중': B('#F6E7D2', '#7A4A12'), '완료': B('#E5EEE7', '#24553A'),
+      '예약신청': B('#E3ECF6', '#1F4C7A'), '입금대기': B('#F6E7D2', '#7A4A12'), '예약확정': B('#E5EEE7', '#24553A'), '취소': B('#ECEAE5', '#5E5A52'),
+      '판매중': B('#E5EEE7', '#24553A'), '숨김': B('#ECEAE5', '#5E5A52'), '예약가능': B('#E5EEE7', '#24553A'), '마감임박': B('#F6E7D2', '#7A4A12'), '예약마감': B('#ECEAE5', '#5E5A52'),
+      '게시중': B('#E5EEE7', '#24553A'), '승인대기': B('#F6E7D2', '#7A4A12'), '확인완료': B('#E5EEE7', '#24553A'), '확인필요': B('#F6E7D2', '#7A4A12'), '만료임박': B('#F6DCDC', '#8A2A2A')
+    };
+    const act = 'display: inline-block; padding: 6px 12px; border: 1px solid #14181F; font-size: 13px; font-weight: 700';
+    const cell = (t) => ({ t, s: ST[t] || (t === '수정' || t === '보기' || t === '답변' || t === '확인' ? act : '') });
+    const row = (arr) => ({ cells: arr.map(cell) });
+    const P = '[이름]', T = '[연락처]', D = '[날짜]';
+    const sections = {
+      consult: { title: '상담 신청 관리', badge: '[0]', filters: ['전체', '신규', '상담중', '완료'], cols: ['접수일', '이름', '연락처', '희망 여행지', '출발 공항', '희망 상담시간', '상태', ''],
+        rows: [[D, P, T, '다낭', '무안', '오전', '신규', '답변'], [D, P, T, '방콕·파타야', '무안', '오후', '상담중', '답변'], [D, P, T, '장가계 (단체)', '청주', '오후', '상담중', '답변'], [D, P, T, '라오스', '무안', '오전', '완료', '보기']], note: '홈페이지 상담 신청 폼으로 접수된 내용이 쌓입니다.' },
+      resv: { title: '예약 관리', badge: '[0]', filters: ['전체', '예약신청', '입금대기', '예약확정', '취소'], cols: ['예약번호', '상품', '출발일', '예약자', '인원', '결제 금액', '상태', ''],
+        rows: [['[번호]', '무안출발 다낭 3박5일', '12.20', P, '성인 2', '2,398,000원', '예약신청', '보기'], ['[번호]', '무안출발 방콕·파타야 4박6일', '12.27', P, '성인 2 · 아동 1', '[금액]', '입금대기', '보기'], ['[번호]', '무안출발 라오스 3박5일', '01.03', P, '성인 4', '4,996,000원', '예약확정', '보기'], ['[번호]', '청주출발 장가계 4박5일', '01.10', P, '성인 2', '[금액]', '취소', '보기']], note: '상태를 바꾸면 고객에게 안내 문자를 보내도록 연결할 수 있습니다.' },
+      names: { title: '네임리스트 (여권 명단)', badge: '', filters: ['전체', '확인필요', '만료임박', '확인완료'], cols: ['행사', '한글명', '영문명 (여권)', '성별', '생년월일', '여권번호', '여권 만료일', '상태'],
+        rows: [['NK 발리', P, '[HONG/GILDONG]', '[남/여]', D, '[번호]', D, '확인완료'], ['NK 발리', P, '[영문명]', '[남/여]', D, '[번호]', D, '만료임박'], ['호남대 도쿄연수', P, '[영문명]', '[남/여]', D, '[번호]', D, '확인필요'], ['상해·항주 AI연수', P, '[영문명]', '[남/여]', D, '[번호]', D, '확인완료']], note: '여권 만료일이 출발일 기준 6개월 미만이면 "만료임박"으로 표시합니다. 개인정보이므로 관리자만 볼 수 있게 해야 합니다.' },
+      products: { title: '상품 관리', badge: '', filters: ['전체', '판매중', '숨김'], cols: ['상품명', '출발', '기간', '성인 요금', '뱃지', '노출', ''],
+        rows: [['다낭 고품격 노팁·노옵션', '무안', '3박 5일', '1,199,000원', '노팁·노옵션', '판매중', '수정'], ['방콕·파타야 고품격', '무안', '4박 6일', '1,439,000원', '고품격', '판매중', '수정'], ['블루라군·카약킹 고품격 (라오스)', '무안', '3박 5일', '1,249,000원', '고품격', '판매중', '수정'], ['나트랑 호핑+사막+머드온천', '무안', '3박 5일', '[상품가]', '호핑+사막', '판매중', '수정'], ['하노이·하롱베이 리피터', '[공항]', '3박 5일', '[상품가]', '리피터', '숨김', '수정'], ['미토·구찌·붕따우 + 마사지', '[공항]', '3박 5일', '[상품가]', '마사지 포함', '숨김', '수정']], note: '"상품 등록"을 누르면 새 상품을 입력할 수 있습니다.' },
+      dates: { title: '출발일 · 요금 관리', badge: '', filters: ['2026년 12월', '2027년 1월', '2027년 2월'], cols: ['상품', '출발일', '귀국일', '요금', '좌석 (예약/전체)', '상태', ''],
+        rows: [['다낭 3박5일', '12.13 (일)', '12.17 (목)', '[요금]', '[0] / [0]', '예약마감', '수정'], ['다낭 3박5일', '12.20 (일)', '12.24 (목)', '[요금]', '[0] / [0]', '마감임박', '수정'], ['다낭 3박5일', '12.27 (일)', '12.31 (목)', '[요금]', '[0] / [0]', '예약가능', '수정'], ['방콕·파타야 4박6일', '[출발일]', '[귀국일]', '[요금]', '[0] / [0]', '예약가능', '수정']], note: '여기서 바꾼 요금과 상태가 홈페이지 "출발일별 요금표"에 그대로 반영됩니다.' },
+      deals: { title: '특가 · 배너 관리', badge: '', filters: [], cols: ['구분', '제목', '노출 위치', '기간', '상태', ''],
+        rows: [['특가', '다낭 고품격 노팁·노옵션 특가', '메인 · 이번 주 특가', '[기간]', '게시중', '수정'], ['특가', '장가계 고품격 특가', '메인 · 이번 주 특가', '[기간]', '게시중', '수정'], ['배너', '공항 수송 서비스', '메인 상단 줄', '[기간]', '게시중', '수정'], ['항공 특가', '무안 → 다낭 왕복', '항공권 페이지', '[기간]', '숨김', '수정']], note: '' },
+      notice: { title: '공지사항', badge: '', filters: [], cols: ['번호', '제목', '작성일', '조회수', '상태', ''],
+        rows: [['[0]', '설 연휴 출발 상품 안내', D, '[0]', '게시중', '수정'], ['[0]', '공항 수송 운영 안내', D, '[0]', '게시중', '수정'], ['[0]', '여권 유효기간 확인 안내', D, '[0]', '게시중', '수정']], note: '' },
+      reviews: { title: '후기 관리', badge: '[0]', filters: ['전체', '승인대기', '게시중', '숨김'], cols: ['작성일', '작성자', '상품', '별점', '내용', '상태', ''],
+        rows: [[D, P, '다낭 3박5일', '[0]점', '[후기 내용]', '승인대기', '확인'], [D, P, '라오스 3박5일', '[0]점', '[후기 내용]', '게시중', '확인']], note: '고객이 남긴 후기는 승인한 뒤에 홈페이지에 보입니다.' },
+      briefing: { title: '설명회 일정', badge: '', filters: [], cols: ['설명회명', '일시', '장소', '대상 행사', '참석 인원', '자료', ''],
+        rows: [['[설명회명]', '[일시]', '[장소]', '방콕 3박5일 노팁·노옵션', '[0]명', '설명회 자료 링크', '수정'], ['[설명회명]', '[일시]', '[장소]', '호남대 도쿄연수', '[0]명', '[자료]', '수정']], note: '' }
+    };
+    const order = [['dash', '대시보드'], ['consult', '상담 신청'], ['resv', '예약 관리'], ['names', '네임리스트'], ['products', '상품 관리'], ['dates', '출발일·요금'], ['deals', '특가·배너'], ['notice', '공지사항'], ['reviews', '후기 관리'], ['briefing', '설명회 일정'], ['settings', '회사 정보 설정']];
+    const go = (k) => this.setState({ menu: k, filter: 0, form: false, toast: '' });
+    const menu = order.map((m) => {
+      const on = s.menu === m[0];
+      const b = sections[m[0]] ? sections[m[0]].badge : '';
+      return { label: m[1], cur: on ? 'page' : 'false', badge: b, badgeStyle: b ? 'padding: 2px 8px; font-size: 12px; background: #D9C39A; color: #14181F; font-weight: 700' : 'display: none',
+        style: 'min-height: 44px; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 0 12px; border: 0; text-align: left; cursor: pointer; font-size: 15px; ' + (on ? 'background: #262C36; color: #D9C39A; font-weight: 700' : 'background: transparent; color: #E8E4DA'),
+        pick: () => go(m[0]) };
+    });
+    const sec = sections[s.menu];
+    const fstyle = (on) => 'min-height: 40px; padding: 0 16px; font-size: 14px; font-weight: 700; cursor: pointer; ' + (on ? 'background: #14181F; color: #D9C39A; border: 1px solid #14181F' : 'background: #FFFFFF; color: #14181F; border: 1px solid #CFC8B8');
+    let rows = [];
+    if (sec) {
+      const fl = sec.filters[s.filter];
+      const statusCol = sec.cols.indexOf('상태');
+      rows = sec.rows.filter((r) => s.menu === 'dates' || !fl || s.filter === 0 || statusCol < 0 || r[statusCol] === fl).map(row);
+    }
+    const todoText = ['신규 상담 신청 연락하기', '입금대기 예약 입금 확인', 'NK 발리 여권 만료임박 고객 안내', '다음 주 출발 행사 최종 명단 확정', '설명회 자료 출력·배포'];
+    const titleMap = { dash: '대시보드', settings: '회사 정보 설정' };
+    const isForm = s.menu === 'products' && s.form;
+    return {
+      loggedIn: s.loggedIn, loggedOut: !s.loggedIn,
+      login: (e) => { e.preventDefault(); this.setState({ loggedIn: true }); },
+      logout: () => this.setState({ loggedIn: false }),
+      menu,
+      title: isForm ? '상품 등록' : (sec ? sec.title : titleMap[s.menu]),
+      showAdd: s.menu === 'products' || s.menu === 'notice' || s.menu === 'deals' || s.menu === 'briefing' || s.menu === 'names',
+      addLabel: s.menu === 'products' ? '+ 상품 등록' : (s.menu === 'names' ? '엑셀 명단 올리기' : '+ 새로 작성'),
+      add: () => s.menu === 'products' ? this.setState({ form: true, toast: '' }) : this.setState({ toast: '작성 화면은 실제 제작 단계에서 연결됩니다.' }),
+      toast: !!s.toast, toastText: s.toast, closeToast: () => this.setState({ toast: '' }),
+      isDash: s.menu === 'dash',
+      kpis: [
+        { label: '새 상담 신청', v: '[0]건', link: '상담 신청 보기', go: () => go('consult') },
+        { label: '예약 신청 · 입금대기', v: '[0]건', link: '예약 관리 보기', go: () => go('resv') },
+        { label: '이번 달 출발 행사', v: '[0]건', link: '출발일 보기', go: () => go('dates') },
+        { label: '승인 대기 후기', v: '[0]건', link: '후기 관리 보기', go: () => go('reviews') }
+      ],
+      todos: todoText.map((t, k) => ({ t, done: s.todos[k], style: s.todos[k] ? 'text-decoration: line-through; color: #8A867E' : '', toggle: () => { const n = s.todos.slice(); n[k] = !n[k]; this.setState({ todos: n }); } })),
+      upcoming: [
+        { d: '12.13', t: '무안출발 다낭 3박5일', n: '[0]명' }, { d: '12.20', t: '무안출발 다낭 3박5일', n: '[0]명' },
+        { d: '[날짜]', t: 'NK 발리', n: '[0]명' }, { d: '[날짜]', t: '호남대 도쿄연수', n: '[0]명' }
+      ],
+      isTable: !!sec && !isForm,
+      hasFilters: !!sec && sec.filters.length > 0,
+      filters: sec ? sec.filters.map((label, k) => ({ label, on: k === s.filter ? 'true' : 'false', style: fstyle(k === s.filter), pick: () => this.setState({ filter: k }) })) : [],
+      cols: sec ? sec.cols : [], rows, note: sec ? sec.note : '',
+      isForm,
+      dayRows: Array.from({ length: s.days }, (x, k) => ({ n: k + 1, titleLabel: (k + 1) + '일차 제목', mealLabel: (k + 1) + '일차 식사', hotelLabel: (k + 1) + '일차 숙박', descLabel: (k + 1) + '일차 설명' })),
+      addDay: () => this.setState({ days: Math.min(15, s.days + 1) }),
+      cancelForm: () => this.setState({ form: false }),
+      save: (e) => { e.preventDefault(); this.setState({ form: false, toast: '저장되었습니다. (시안 화면이라 실제 저장은 되지 않습니다)' }); },
+      isSettings: s.menu === 'settings',
+      settings: [
+        { label: '상호', ph: '상현투어' }, { label: '대표자명', ph: '[대표자명]' }, { label: '대표번호', ph: '[대표번호]' }, { label: '항공 상담 번호', ph: '[번호]' },
+        { label: '카카오톡 채널', ph: '[채널명]' }, { label: '운영시간', ph: '평일 09:00~18:00' }, { label: '사업자등록번호', ph: '[번호]' }, { label: '관광사업등록번호', ph: '[번호]' },
+        { label: '통신판매업신고번호', ph: '[번호]' }, { label: '영업보증보험', ph: '[보험사 · 금액]' }, { label: '주소', ph: '[회사주소]' }, { label: '이메일', ph: '[이메일]' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

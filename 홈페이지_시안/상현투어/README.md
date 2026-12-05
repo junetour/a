@@ -3,7 +3,7 @@
 ## 바로가기 (Claude 시안 링크)
 | 자료 | 링크 |
 |---|---|
-| **상현투어 홈페이지 시안 (최신, 3페이지)** | https://claude.ai/artifact/CGni2tvWfCkwkAvLt5DAbf |
+| **상현투어 홈페이지 시안 (최신, 4페이지: 메인·상품상세·항공권·관리자)** | https://claude.ai/artifact/CGni2tvWfCkwkAvLt5DAbf |
 | 현투어 홈페이지 시안 (이전 버전, 7페이지) | https://claude.ai/artifact/BpLJH9E3Do4dujo21NRDcX |
 | 준투어 로고 | https://claude.ai/artifact/6qqC63jGjQHjsG7wuDD9pY |
 | 방콕 3박5일 노팁·노옵션 설명회 | https://claude.ai/artifact/Bj2zzo319yrCtUwV3hnSF8 |
@@ -33,6 +33,16 @@
    - 지방공항 출발 특가 항공 (이번 주 특가 / 땡처리 / 연말·연휴 특가)
    - 항공 공지사항, 항공 상담 안내
 
+4. **관리자 페이지** (`시안파일/Admin.dc.html`)
+   - 관리자 로그인 화면 (로그아웃 누르면 보임)
+   - 대시보드: 새 상담·예약/입금대기·이번 달 출발·승인 대기 후기, 오늘 할 일 체크리스트, 다가오는 출발
+   - 상담 신청 관리 (신규/상담중/완료), 예약 관리 (예약신청/입금대기/예약확정/취소)
+   - **네임리스트(여권 명단)**: 행사별 한글명·영문명·여권번호·만료일, 만료임박 자동 표시, 엑셀 명단 올리기
+   - 상품 관리 + **상품 등록 폼** (기본정보·요금·포함/불포함·일자별 일정·사진·일정표 파일·노출 설정)
+   - 출발일·요금 관리 (홈페이지 출발일별 요금표와 연결), 특가·배너, 공지사항, 후기 승인, 설명회 일정
+   - 회사 정보 설정 (대표번호·사업자번호 등 한 곳에서 관리)
+   - ※ 시안 화면이라 실제 저장·로그인은 되지 않음. 실제 운영하려면 데이터베이스와 로그인 기능 연결 필요
+
 ## 참고한 사이트와 가져온 기능
 - **오렌지투어** (orangetour.kr): 예약조회, 새소식, 특가 상태 표시, 상품 카드 버튼 3개, 출발일별 요금표, 인기 TOP 4, 공항 수송, 크루즈·골프 배너, 퀵메뉴, 상담 날짜·시간 예약, 상품 상세 탭·인원 선택·예약 절차
 - **노랑풍선 항공** (fly.ybtour.co.kr): 항공권 검색 도구 전체 구성
@@ -51,9 +61,10 @@
 | laos_bluelagoon.jpg | 라오스 카드·스토리 | Blue Lagoon Vang Vieng.jpg | Christophe95 | CC BY-SA 4.0 |
 | halong_sailing.jpg | 하노이·하롱 카드, 크루즈 배너 | Sailing in Ha Long Bay, Vietnam.jpg | Vyacheslav Argenberg | CC BY 4.0 |
 | vungtau_beach.jpg | 호치민·붕따우 카드 | Bai Truoc Vung Tau.jpg | NDTK08 | CC BY 4.0 |
+| nhatrang_beach.jpg | 나트랑 카드 | Nha Trang Beach (Flickr, Openverse 검색) | NH53 | CC BY 2.0 |
 | golf_hue.jpg | 골프 스토리, 골프 배너 | Sân Golf Huế.jpg | Christophe95 | CC BY-SA 4.0 |
 
-- 나트랑 사진은 아직 없음 (색 블록 상태)
+- 나트랑 사진은 흐린 날 사진이라 좋은 사진으로 꼭 교체 필요
 - 메인 첫 화면은 15~30초 영상으로 교체 예정
 - 상담 섹션 왼쪽 사진(담당자 또는 여행지)은 아직 자리만 있음
 
