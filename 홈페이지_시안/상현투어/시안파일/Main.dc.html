@@ -174,6 +174,7 @@ input,select,textarea,button{font:inherit}
 <span style="font-size: 13px; color: #5E5A52">{{c.dep}} · {{c.days}}</span>
 <span style="font-size: 18px; font-weight: 700; line-height: 1.45">{{c.title}}</span>
 <span style="font-size: 13px; color: #5E5A52">{{c.note}}</span>
+<sc-if value="{{c.special}}" hint-placeholder-val="{{ true }}"><span style="align-self: flex-start; padding: 3px 8px; font-size: 12px; font-weight: 700; background: #F6E7D2; color: #7A4A12">전세기 · 특별약관 적용</span></sc-if>
 <span style="margin-top: 6px; font-size: 22px; font-weight: 700; color: #7E6230">{{c.price}}<span style="font-size: 14px; font-weight: 500; color: #14181F">원~</span></span>
 </div>
 <div style="margin-top: 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #EFEBE2; font-size: 14px; font-weight: 700">
@@ -447,7 +448,7 @@ class Component extends DCLogic {
         { city: '나트랑', dep: '무안출발', days: '3박 5일', title: '호핑투어 + 사막투어 + 머드온천', note: '5성 호텔 또는 동급', badge: '호핑+사막', bg: '#3C6650', price: '[상품가]', img: IMG.nhatrang, alt: '나트랑 해변' },
         { city: '하노이·하롱', dep: '출발지 [공항]', days: '3박 5일', title: '하노이·하롱베이 리피터', note: '[항공사] · [호텔]', badge: '리피터', bg: '#4A5A35', price: '[상품가]', img: IMG.halong, alt: '하롱베이 유람선' },
         { city: '호치민·붕따우', dep: '출발지 [공항]', days: '3박 5일', title: '미토·구찌·붕따우 + 마사지', note: '[항공사] · [호텔]', badge: '마사지 포함', bg: '#6E5624', price: '[상품가]', img: IMG.vungtau, alt: '붕따우 해변' }
-      ].map((c) => Object.assign(c, { hasImg: !!c.img })),
+      ].map((c) => Object.assign(c, { hasImg: !!c.img, special: c.dep === '무안출발' })),
       months, rows, tabs,
       region: data[dep].items.map((x) => ({ city: x[0], title: x[1], days: x[2], bg: x[3] })),
       top: [

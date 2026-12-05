@@ -124,6 +124,7 @@ input,select,textarea,button{font:inherit}
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">기간<input type="text" placeholder="3박 5일" style="min-height: 46px; padding: 0 12px; border: 1px solid #CFC8B8; font-weight: 400"></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">항공사<input type="text" placeholder="QH 뱀부항공" style="min-height: 46px; padding: 0 12px; border: 1px solid #CFC8B8; font-weight: 400"></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">호텔<input type="text" placeholder="나로드 호텔" style="min-height: 46px; padding: 0 12px; border: 1px solid #CFC8B8; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">적용 약관<select style="min-height: 46px; padding: 0 10px; border: 1px solid #CFC8B8; background: #FFFFFF; font-weight: 400"><option>특별약관 (전세기 · 무안출발 기본)</option><option>국외여행 표준약관</option></select></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">표시 뱃지<select style="min-height: 46px; padding: 0 10px; border: 1px solid #CFC8B8; background: #FFFFFF; font-weight: 400"><option>노팁·노옵션</option><option>고품격</option><option>특가</option><option>마감임박</option><option>없음</option></select></label>
 </div>
 </div>
@@ -197,7 +198,7 @@ class Component extends DCLogic {
       '신규': B('#E3ECF6', '#1F4C7A'), '상담중': B('#F6E7D2', '#7A4A12'), '완료': B('#E5EEE7', '#24553A'),
       '예약신청': B('#E3ECF6', '#1F4C7A'), '입금대기': B('#F6E7D2', '#7A4A12'), '예약확정': B('#E5EEE7', '#24553A'), '취소': B('#ECEAE5', '#5E5A52'),
       '판매중': B('#E5EEE7', '#24553A'), '숨김': B('#ECEAE5', '#5E5A52'), '예약가능': B('#E5EEE7', '#24553A'), '마감임박': B('#F6E7D2', '#7A4A12'), '예약마감': B('#ECEAE5', '#5E5A52'),
-      '게시중': B('#E5EEE7', '#24553A'), '승인대기': B('#F6E7D2', '#7A4A12'), '확인완료': B('#E5EEE7', '#24553A'), '확인필요': B('#F6E7D2', '#7A4A12'), '만료임박': B('#F6DCDC', '#8A2A2A')
+      '게시중': B('#E5EEE7', '#24553A'), '승인대기': B('#F6E7D2', '#7A4A12'), '확인완료': B('#E5EEE7', '#24553A'), '확인필요': B('#F6E7D2', '#7A4A12'), '만료임박': B('#F6DCDC', '#8A2A2A'), '특별약관': B('#F6E7D2', '#7A4A12')
     };
     const act = 'display: inline-block; padding: 6px 12px; border: 1px solid #14181F; font-size: 13px; font-weight: 700';
     const cell = (t) => ({ t, s: ST[t] || (t === '수정' || t === '보기' || t === '답변' || t === '확인' ? act : '') });
@@ -210,8 +211,8 @@ class Component extends DCLogic {
         rows: [['[번호]', '무안출발 다낭 3박5일', '12.20', P, '성인 2', '2,398,000원', '예약신청', '보기'], ['[번호]', '무안출발 방콕·파타야 4박6일', '12.27', P, '성인 2 · 아동 1', '[금액]', '입금대기', '보기'], ['[번호]', '무안출발 라오스 3박5일', '01.03', P, '성인 4', '4,996,000원', '예약확정', '보기'], ['[번호]', '청주출발 장가계 4박5일', '01.10', P, '성인 2', '[금액]', '취소', '보기']], note: '상태를 바꾸면 고객에게 안내 문자를 보내도록 연결할 수 있습니다.' },
       names: { title: '네임리스트 (여권 명단)', badge: '', filters: ['전체', '확인필요', '만료임박', '확인완료'], cols: ['행사', '한글명', '영문명 (여권)', '성별', '생년월일', '여권번호', '여권 만료일', '상태'],
         rows: [['NK 발리', P, '[HONG/GILDONG]', '[남/여]', D, '[번호]', D, '확인완료'], ['NK 발리', P, '[영문명]', '[남/여]', D, '[번호]', D, '만료임박'], ['호남대 도쿄연수', P, '[영문명]', '[남/여]', D, '[번호]', D, '확인필요'], ['상해·항주 AI연수', P, '[영문명]', '[남/여]', D, '[번호]', D, '확인완료']], note: '여권 만료일이 출발일 기준 6개월 미만이면 "만료임박"으로 표시합니다. 개인정보이므로 관리자만 볼 수 있게 해야 합니다.' },
-      products: { title: '상품 관리', badge: '', filters: ['전체', '판매중', '숨김'], cols: ['상품명', '출발', '기간', '성인 요금', '뱃지', '노출', ''],
-        rows: [['다낭 고품격 노팁·노옵션', '무안', '3박 5일', '1,199,000원', '노팁·노옵션', '판매중', '수정'], ['방콕·파타야 고품격', '무안', '4박 6일', '1,439,000원', '고품격', '판매중', '수정'], ['블루라군·카약킹 고품격 (라오스)', '무안', '3박 5일', '1,249,000원', '고품격', '판매중', '수정'], ['나트랑 호핑+사막+머드온천', '무안', '3박 5일', '[상품가]', '호핑+사막', '판매중', '수정'], ['하노이·하롱베이 리피터', '[공항]', '3박 5일', '[상품가]', '리피터', '숨김', '수정'], ['미토·구찌·붕따우 + 마사지', '[공항]', '3박 5일', '[상품가]', '마사지 포함', '숨김', '수정']], note: '"상품 등록"을 누르면 새 상품을 입력할 수 있습니다.' },
+      products: { title: '상품 관리', badge: '', filters: ['전체', '판매중', '숨김'], cols: ['상품명', '출발', '기간', '성인 요금', '뱃지', '약관', '노출', ''],
+        rows: [['다낭 고품격 노팁·노옵션', '무안', '3박 5일', '1,199,000원', '노팁·노옵션', '특별약관', '판매중', '수정'], ['방콕·파타야 고품격', '무안', '4박 6일', '1,439,000원', '고품격', '특별약관', '판매중', '수정'], ['블루라군·카약킹 고품격 (라오스)', '무안', '3박 5일', '1,249,000원', '고품격', '특별약관', '판매중', '수정'], ['나트랑 호핑+사막+머드온천', '무안', '3박 5일', '[상품가]', '호핑+사막', '특별약관', '판매중', '수정'], ['하노이·하롱베이 리피터', '[공항]', '3박 5일', '[상품가]', '리피터', '[확인]', '숨김', '수정'], ['미토·구찌·붕따우 + 마사지', '[공항]', '3박 5일', '[상품가]', '마사지 포함', '[확인]', '숨김', '수정']], note: '"상품 등록"을 누르면 새 상품을 입력할 수 있습니다.' },
       dates: { title: '출발일 · 요금 관리', badge: '', filters: ['2026년 12월', '2027년 1월', '2027년 2월'], cols: ['상품', '출발일', '귀국일', '요금', '좌석 (예약/전체)', '상태', ''],
         rows: [['다낭 3박5일', '12.13 (일)', '12.17 (목)', '[요금]', '[0] / [0]', '예약마감', '수정'], ['다낭 3박5일', '12.20 (일)', '12.24 (목)', '[요금]', '[0] / [0]', '마감임박', '수정'], ['다낭 3박5일', '12.27 (일)', '12.31 (목)', '[요금]', '[0] / [0]', '예약가능', '수정'], ['방콕·파타야 4박6일', '[출발일]', '[귀국일]', '[요금]', '[0] / [0]', '예약가능', '수정']], note: '여기서 바꾼 요금과 상태가 홈페이지 "출발일별 요금표"에 그대로 반영됩니다.' },
       deals: { title: '특가 · 배너 관리', badge: '', filters: [], cols: ['구분', '제목', '노출 위치', '기간', '상태', ''],
