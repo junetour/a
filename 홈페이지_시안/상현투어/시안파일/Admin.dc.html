@@ -346,7 +346,7 @@ class Component extends DCLogic {
       } else if (m === 'prep') {
         subName = isNew ? '자료 카테고리 추가' : v(0) + ' 자료 수정';
         cards = [FORM('카테고리', [F('카테고리 이름 (탭 이름)', 'text', { val: v(0), ph: '예: 장가계' }), F('연결 상품', 'select', { opts: PRODS.concat(['단체·연수 공통', '[새 상품]']) }), F('출발 정보', 'text', { ph: '무안출발 · 3박 5일 · 전세기' }), F('대표 사진', 'file', { accept: 'image/*' }), F('짧은 소개', 'area')]),
-                 FORM('설명회 자료', [F('다음 설명회 일시', 'text', { ph: '2026-12-12 (토) 14:00' }), F('장소', 'text'), F('설명회 발표 자료 링크', 'text', { ph: 'https://claude.ai/artifact/…', full: true }), F('발표 자료 파일 (PPT·PDF)', 'file'), F('상세 일정표 (PDF)', 'file', { accept: '.pdf' }), F('여행 안내문 (미팅 장소·비상 연락처)', 'file'), F('호텔·현지 연락처', 'area')]),
+                 FORM('설명회 자료', [F('다음 설명회 일시', 'text', { ph: '2026-12-12 (토) 14:00' }), F('장소', 'text'), F('설명회 발표 자료', 'select', { opts: ['상현투어 기본 양식 (자동 생성)', '직접 만든 자료 링크'], full: true }), F('직접 만든 자료 링크', 'text', { ph: 'https://…', full: true }), F('발표 자료 파일 (PPT·PDF)', 'file'), F('상세 일정표 (PDF)', 'file', { accept: '.pdf' }), F('여행 안내문 (미팅 장소·비상 연락처)', 'file'), F('호텔·현지 연락처', 'area')]),
                  FORM('준비물 체크리스트', [F('이 상품 준비물 (한 줄에 하나씩)', 'area', { ph: '수영복·래시가드\n아쿠아슈즈\n방수팩' }), F('필수 서류·공통 준비물도 함께 표시', 'check', { on: true })], '필수 서류(여권·e티켓 등)와 공통 준비물(환전·상비약 등)은 모든 상품에 자동으로 붙습니다.'),
                  FORM('현지 정보', [F('화폐', 'text'), F('전압', 'text'), F('시차', 'text'), F('입국 조건', 'text'), F('날씨 (출발 시기 기준)', 'text', { full: true }), F('출발 전 주의사항', 'area', { ph: '미팅 시간·장소, 반입 금지 물품 등' })]),
                  FORM('공개 설정', [F('상태', 'select', { opts: ['준비중', '공개'], val: v(5) }), F('홈페이지 자료실에 표시', 'check', { on: v(5) === '공개' }), F('예약 확정 고객에게 자료 링크 문자 발송', 'check')])];
