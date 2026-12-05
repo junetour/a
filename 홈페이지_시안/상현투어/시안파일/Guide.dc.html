@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>설명회·준비물 자료실</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700;900&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF8F3}
+a{color:#14181F;text-decoration:none}a:hover{color:#7E6230}
+.serif{font-family:'Noto Serif KR',serif}
+.latin{font-family:'Cormorant Garamond',serif;letter-spacing:3px}
+input,select,button{font:inherit}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+@media (max-width:720px){.g-h{font-size:30px !important}.p-h{font-size:24px !important}}
+@media print{header,.tabs,.noprint{display:none !important}}
+</style>
+</helmet>
+<div style="font-family: 'Noto Sans KR', system-ui, sans-serif; color: #14181F; background: #FAF8F3; min-height: 100vh">
+
+<header style="background: #14181F; color: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; min-height: 76px">
+<a href="Main.dc.html" style="display: flex; flex-direction: column; color: #FFFFFF"><span class="serif" style="font-size: 24px; font-weight: 900; letter-spacing: 2px">상현투어</span><span class="latin" style="font-size: 11px; color: #D9C39A">SANGHYUN TOUR</span></a>
+<nav aria-label="주 메뉴" style="display: flex; flex-wrap: wrap; gap: 2px; font-size: 15px"><a href="Main.dc.html" style="padding: 12px; color: #E8E4DA">패키지</a><a href="Flight.dc.html" style="padding: 12px; color: #E8E4DA">항공권</a><a href="Guide.dc.html" style="padding: 12px; color: #D9C39A; font-weight: 700">설명회·준비물</a><a href="Main.dc.html" style="padding: 12px; color: #E8E4DA">예약조회</a></nav>
+<a href="tel:" style="padding: 12px 0; color: #FFFFFF; font-weight: 700; font-size: 14px">상담 [대표번호]</a>
+</div>
+</header>
+
+<section style="background: #1E2A33; color: #FFFFFF; position: relative; overflow: hidden">
+<img src="{{heroImg}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.35">
+<div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 56px 24px 48px">
+<div class="latin" style="font-size: 15px; color: #D9C39A">BRIEFING &amp; CHECKLIST</div>
+<h1 class="serif g-h" style="margin: 10px 0 0; font-size: 40px; font-weight: 700">설명회 · 준비물 자료실</h1>
+<p style="margin: 14px 0 0; font-size: 16px; line-height: 1.8; color: #E8E4DA">상품을 고르면 그 여행의 설명회 자료, 준비물 체크리스트, 현지 정보를 한 번에 볼 수 있습니다.</p>
+</div>
+</section>
+
+<div style="max-width: 1240px; margin: 0 auto; padding: 28px 24px 0">
+<div class="tabs" role="tablist" aria-label="상품 선택">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="8">
+<button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
+</sc-for>
+</div>
+</div>
+
+<main style="max-width: 1240px; margin: 0 auto; padding: 24px 24px 80px">
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0; background: #FFFFFF; border: 1px solid #E6E1D6">
+<img src="{{p.img}}" alt="{{p.alt}}" style="width: 100%; height: 100%; min-height: 220px; max-height: 300px; object-fit: cover; display: block">
+<div style="padding: 28px">
+<div style="font-size: 13px; font-weight: 700; color: #7E6230">{{p.dep}}</div>
+<h2 class="serif p-h" style="margin: 8px 0 0; font-size: 30px; font-weight: 700">{{p.name}}</h2>
+<p style="margin: 12px 0 0; font-size: 15px; line-height: 1.8; color: #3D3A34">{{p.desc}}</p>
+<div style="margin-top: 18px; padding: 16px; background: #FAF8F3; border-left: 3px solid #D9C39A">
+<div style="font-size: 13px; font-weight: 700; color: #7E6230">다음 설명회</div>
+<div style="margin-top: 6px; font-size: 16px; font-weight: 700">{{p.brief}}</div>
+<div style="margin-top: 4px; font-size: 14px; color: #5E5A52">장소: {{p.place}}</div>
+</div>
+</div>
+</div>
+
+<div style="margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; align-items: start">
+
+<section aria-labelledby="mat-h" style="background: #FFFFFF; border: 1px solid #E6E1D6; padding: 28px">
+<h3 id="mat-h" class="serif" style="margin: 0; font-size: 22px; font-weight: 700">설명회 자료</h3>
+<div style="margin-top: 14px; display: flex; flex-direction: column">
+<sc-for list="{{mats}}" as="m" hint-placeholder-count="4">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 0; border-bottom: 1px solid #EEEAE0">
+<div><div style="font-weight: 700">{{m.t}}</div><div style="margin-top: 2px; font-size: 13px; color: #5E5A52">{{m.d}}</div></div>
+<sc-if value="{{m.ready}}" hint-placeholder-val="{{ true }}"><a href="{{m.href}}" target="_blank" rel="noopener" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 18px; background: #14181F; color: #D9C39A; font-size: 14px; font-weight: 700">{{m.btn}}</a></sc-if>
+<sc-if value="{{m.wait}}" hint-placeholder-val="{{ false }}"><span style="padding: 6px 12px; font-size: 13px; font-weight: 700; background: #ECEAE5; color: #5E5A52">준비 중</span></sc-if>
+</div>
+</sc-for>
+</div>
+
+<h3 class="serif" style="margin: 32px 0 0; font-size: 22px; font-weight: 700">현지 정보</h3>
+<dl style="margin: 14px 0 0; display: grid; grid-template-columns: 100px 1fr; gap: 0; font-size: 15px">
+<sc-for list="{{info}}" as="i" hint-placeholder-count="5">
+<dt style="padding: 12px 0; border-bottom: 1px solid #EEEAE0; font-weight: 700; color: #5E5A52">{{i.k}}</dt>
+<dd style="margin: 0; padding: 12px 0; border-bottom: 1px solid #EEEAE0; line-height: 1.6">{{i.v}}</dd>
+</sc-for>
+</dl>
+<p style="margin: 12px 0 0; font-size: 13px; line-height: 1.7; color: #5E5A52">날씨는 12~2월 대략적인 기준입니다. 입국 규정은 바뀔 수 있으니 출발 전 외교부 해외안전여행 사이트에서 다시 확인해 주세요.</p>
+</section>
+
+<section aria-labelledby="chk-h" style="background: #FFFFFF; border: 1px solid #E6E1D6; padding: 28px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px">
+<h3 id="chk-h" class="serif" style="margin: 0; font-size: 22px; font-weight: 700">준비물 체크리스트</h3>
+<div style="display: flex; gap: 8px; align-items: center">
+<span style="font-size: 14px; font-weight: 700; color: #7E6230">{{progress}}</span>
+<button type="button" class="noprint" onClick="{{print}}" style="min-height: 40px; padding: 0 14px; border: 1px solid #CFC8B8; background: #FFFFFF; cursor: pointer; font-size: 14px; font-weight: 700">인쇄</button>
+<button type="button" class="noprint" onClick="{{reset}}" style="min-height: 40px; padding: 0 14px; border: 1px solid #CFC8B8; background: #FFFFFF; cursor: pointer; font-size: 14px">초기화</button>
+</div>
+</div>
+<div style="margin-top: 10px; height: 6px; background: #EEEAE0"><div style="{{barStyle}}"></div></div>
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+<div style="margin-top: 22px">
+<div style="font-size: 14px; font-weight: 700; color: #7E6230">{{g.title}}</div>
+<div style="margin-top: 6px; display: flex; flex-direction: column">
+<sc-for list="{{g.items}}" as="c" hint-placeholder-count="5">
+<button type="button" role="checkbox" aria-checked="{{c.on}}" onClick="{{c.toggle}}" style="min-height: 48px; display: flex; align-items: center; gap: 12px; padding: 8px 4px; border: 0; border-bottom: 1px solid #EEEAE0; background: transparent; text-align: left; cursor: pointer; font-size: 15px">
+<span aria-hidden="true" style="{{c.box}}">{{c.mark}}</span>
+<span style="{{c.txt}}">{{c.t}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-for>
+<p style="margin: 16px 0 0; font-size: 13px; line-height: 1.7; color: #5E5A52">체크한 내용은 이 화면에서만 표시됩니다. 출력해서 가방 쌀 때 쓰셔도 좋습니다.</p>
+</section>
+</div>
+
+<section aria-labelledby="warn-h" style="margin-top: 24px; background: #14181F; color: #FFFFFF; padding: 28px">
+<h3 id="warn-h" class="serif" style="margin: 0; font-size: 22px; font-weight: 700; color: #D9C39A">출발 전 꼭 확인하세요</h3>
+<ul style="margin: 14px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.7; color: #E8E4DA">
+<sc-for list="{{warns}}" as="w" hint-placeholder-count="5"><li>{{w}}</li></sc-for>
+</ul>
+</section>
+
+<div class="noprint" style="margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px">
+<a href="ProductDetail.dc.html" style="min-height: 52px; display: inline-flex; align-items: center; padding: 0 24px; border: 1px solid #14181F; font-weight: 700">상품 상세 보기</a>
+<a href="Main.dc.html" style="min-height: 52px; display: inline-flex; align-items: center; padding: 0 24px; background: #14181F; color: #D9C39A; font-weight: 700">설명회 참석 · 상담 신청</a>
+</div>
+</main>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2200}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { cur: 0, checks: {} };
+  }
+  renderVals() {
+    const s = this.state;
+    const IMG = { danang: '/_blob/d5fa25c9cc4ae90d79e148a6c800391e', pattaya: '/_blob/8ffd94f2064cbc2b428a9f669d890323', laos: '/_blob/973f091f9b3607aacaefe76a769723e2', halong: '/_blob/40b419b918bc852af2efbb257cdab09a', vungtau: '/_blob/9c4701401bab2478da4553cedd6ffedb', golf: '/_blob/5d35ef228b87ebe79296efeff02f5e60', nhatrang: '/_blob/2ca50027e9988f4c5b3bc2952008b5a7', hero: '/_blob/7dd549080a58f3cdc888597fd4ddd6c6' };
+    const VN = { money: '베트남 동 (VND) · 달러 소액권 환전 후 현지 환전 추천', volt: '220V · 한국 플러그 대부분 사용 가능', time: '한국보다 2시간 느림', visa: '무비자 45일 · 여권 유효기간 6개월 이상' };
+    const BRIEF = '[일시]', PLACE = '[장소]';
+    const SOON = (t, d) => ({ t, d, ready: false, wait: true, href: '', btn: '' });
+    const P = [
+      { key: 'danang', label: '다낭', dep: '무안출발 · 3박 5일 · 전세기', name: '다낭 고품격 노팁·노옵션', img: IMG.danang, alt: '바나힐 골든브릿지',
+        desc: '바나힐·호이안·미케비치를 여유롭게 둘러보는 노팁·노옵션 일정입니다.',
+        info: Object.assign({}, VN, { weather: '대략 20~26°C · 12월은 비가 잦은 편, 바나힐 정상은 쌀쌀함' }),
+        own: ['바나힐용 얇은 겉옷', '호이안 야경용 모기 기피제', '우산 또는 우비', '편한 운동화'] },
+      { key: 'nhatrang', label: '나트랑', dep: '무안출발 · 3박 5일 · 전세기', name: '나트랑 호핑+사막+머드온천', img: IMG.nhatrang, alt: '나트랑 해변',
+        desc: '섬 호핑 투어, 사막 지프 투어, 머드 온천까지 즐기는 일정입니다.',
+        info: Object.assign({}, VN, { weather: '대략 22~28°C · 바다 바람이 있어 얇은 겉옷 필요' }),
+        own: ['수영복·래시가드', '아쿠아슈즈', '머드온천용 어두운 색 수영복', '사막 투어용 선글라스·마스크', '방수팩', '선크림'] },
+      { key: 'bangkok', label: '방콕·파타야', dep: '무안출발 · 4박 6일 · 전세기', name: '방콕·파타야 고품격', img: IMG.pattaya, alt: '파타야 해변',
+        desc: '방콕 왕궁·사원과 파타야 산호섬을 함께 즐기는 일정입니다.',
+        info: { money: '태국 바트 (THB)', volt: '220V · 멀티 어댑터 챙기면 편함', time: '한국보다 2시간 느림', visa: '무비자 90일 · 입국 전 TDAC(태국 전자 입국신고서) 온라인 작성', weather: '대략 24~32°C · 건기라 맑고 더움' },
+        own: ['사원 방문용 긴 바지·어깨 가리는 옷', '수영복 (산호섬)', '선크림·모자', '얇은 겉옷 (실내 에어컨)'],
+        brief: true },
+      { key: 'laos', label: '라오스', dep: '무안출발 · 3박 5일 · 전세기', name: '블루라군·카약킹 고품격', img: IMG.laos, alt: '방비엥 블루라군',
+        desc: '비엔티안과 방비엥, 블루라군 물놀이와 카약킹을 즐기는 일정입니다.',
+        info: { money: '라오스 킵 (LAK) · 달러 현금도 많이 사용', volt: '220V · 멀티 어댑터 추천', time: '한국보다 2시간 느림', visa: '[무비자 체류 기간 확인] · 여권 유효기간 6개월 이상', weather: '대략 17~30°C · 방비엥은 아침저녁 쌀쌀함' },
+        own: ['수영복·래시가드', '아쿠아슈즈', '방수팩', '카약킹 후 갈아입을 옷', '아침저녁용 바람막이', '달러 소액권'] },
+      { key: 'halong', label: '하노이·하롱', dep: '[출발 공항] · 3박 5일', name: '하노이·하롱베이 리피터', img: IMG.halong, alt: '하롱베이 크루즈',
+        desc: '하롱베이 크루즈와 하노이 시내를 둘러보는 일정입니다.',
+        info: Object.assign({}, VN, { weather: '대략 14~20°C · 한국 늦가을 날씨, 겉옷 꼭 필요' }),
+        own: ['경량 패딩 또는 두꺼운 겉옷', '크루즈용 멀미약', '편한 운동화', '목도리·스카프'] },
+      { key: 'hcm', label: '호치민·붕따우', dep: '[출발 공항] · 3박 5일', name: '미토·구찌·붕따우 + 마사지', img: IMG.vungtau, alt: '붕따우 해변',
+        desc: '메콩강 미토, 구찌터널, 붕따우 해변과 마사지가 포함된 일정입니다.',
+        info: Object.assign({}, VN, { weather: '대략 24~32°C · 건기라 덥고 맑음' }),
+        own: ['구찌터널용 편한 운동화', '모자·선크림', '모기 기피제', '수영복 (붕따우)'] },
+      { key: 'golf', label: '골프', dep: '[출발 공항] · [기간]', name: '골프 여행', img: IMG.golf, alt: '골프장',
+        desc: '라운딩 일정과 골프 장비 준비 사항을 안내합니다.',
+        info: { money: '[여행 국가 화폐]', volt: '[전압]', time: '[시차]', visa: '[입국 조건]', weather: '[날씨]' },
+        own: ['골프화·골프 장갑', '골프공·티', '모자·선크림·선글라스', '골프백 (항공사 수하물 규정 확인)', '[캐디피·캐디팁 포함 여부 확인]'] },
+      { key: 'group', label: '단체·연수', dep: '기관·학교·기업 단체', name: '단체·연수 공통 자료', img: IMG.hero, alt: '하롱베이',
+        desc: '단체 행사 설명회 자료와 참가자 공통 준비물입니다. 행사별 자료는 담당자가 따로 보내 드립니다.',
+        info: { money: '[행사 국가 화폐]', volt: '[전압]', time: '[시차]', visa: '[입국 조건]', weather: '[날씨]' },
+        own: ['행사 일정표·명찰', '단체 티셔츠 [해당 시]', '연수 자료·필기구', '비상 연락망'] }
+    ];
+    const cur = Math.min(s.cur, P.length - 1);
+    const p = P[cur];
+    const tabs = P.map((x, k) => ({ label: x.label, on: k === cur ? 'true' : 'false', pick: () => this.setState({ cur: k }),
+      style: 'flex: 0 0 auto; min-height: 46px; padding: 0 20px; font-size: 15px; font-weight: 700; cursor: pointer; white-space: nowrap; ' + (k === cur ? 'background: #14181F; color: #D9C39A; border: 1px solid #14181F' : 'background: #FFFFFF; color: #14181F; border: 1px solid #CFC8B8') }));
+    const mats = [
+      p.brief ? { t: '설명회 발표 자료', d: '일정·호텔·현지 안내 (온라인으로 보기)', ready: true, wait: false, href: 'https://claude.ai/artifact/Bj2zzo319yrCtUwV3hnSF8', btn: '자료 보기' } : SOON('설명회 발표 자료', '일정·호텔·현지 안내'),
+      SOON('상세 일정표 (PDF)', '일자별 일정·식사·숙박'),
+      SOON('여행 안내문', '미팅 장소·시간, 비상 연락처'),
+      SOON('호텔·현지 연락처', '호텔 주소, 가이드 연락처')
+    ];
+    const common = {
+      docs: ['여권 (유효기간 6개월 이상 남았는지 확인)', '여권 사본·여권 사진 1장', '전자항공권 (e-티켓) 또는 일정표', '만 14세 미만 아동: 영문 가족관계증명서 (출발 전 규정 재확인)'],
+      base: ['환전 (달러 소액권 포함)', '해외 결제 가능한 카드', '상비약 (소화제·진통제·밴드)', '휴대폰 충전기·보조배터리', '칫솔·치약·개인 세면도구', '여행자보험 증서 [가입 여부]']
+    };
+    const gdef = [['필수 서류', common.docs], ['공통 준비물', common.base], [p.label + ' 준비물', p.own]];
+    let total = 0, done = 0;
+    const groups = gdef.map((g, gi) => ({ title: g[0], items: g[1].map((t, i) => {
+      const id = p.key + '-' + gi + '-' + i; const on = !!s.checks[id]; total++; if (on) done++;
+      return { t, on: on ? 'true' : 'false', mark: on ? '✓' : '',
+        box: 'flex: 0 0 auto; width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; ' + (on ? 'background: #14181F; color: #D9C39A; border: 1px solid #14181F' : 'background: #FFFFFF; border: 1px solid #8A867E'),
+        txt: on ? 'color: #8A867E; text-decoration: line-through' : '',
+        toggle: () => { const c = Object.assign({}, this.state.checks); c[id] = !c[id]; this.setState({ checks: c }); } };
+    }) }));
+    const info = [['화폐', p.info.money], ['전압', p.info.volt], ['시차', p.info.time], ['입국', p.info.visa], ['날씨', p.info.weather]].map((x) => ({ k: x[0], v: x[1] }));
+    const warns = [
+      '보조배터리·전자담배는 위탁 수하물(부치는 짐)에 넣을 수 없습니다. 기내에만 들고 타세요 (용량 제한은 항공사 규정 확인).',
+      '기내 액체류는 100ml 이하 용기에 담아 1L 투명 지퍼백 1개까지만 가능합니다.',
+      '무안출발 전세기 상품은 특별약관이 적용됩니다. 취소 수수료는 상품 상세의 취소 약관을 확인해 주세요.',
+      '미팅 시간: 출발 [0]시간 전 [공항] [미팅 장소] · 인솔자 [이름] [연락처]'
+    ];
+    if (p.key === 'bangkok') warns.splice(2, 0, '태국은 전자담배 반입·사용이 금지되어 있어 적발 시 벌금 등 처벌을 받을 수 있습니다.');
+    return {
+      heroImg: IMG.hero, tabs,
+      p: { img: p.img, alt: p.alt, dep: p.dep, name: p.name, desc: p.desc, brief: BRIEF, place: PLACE },
+      mats, info, groups, warns,
+      progress: done + ' / ' + total + ' 준비 완료',
+      barStyle: 'height: 6px; background: #D9C39A; width: ' + (total ? Math.round(done * 100 / total) : 0) + '%',
+      print: () => { try { window.print(); } catch (e) {} },
+      reset: () => { const c = Object.assign({}, this.state.checks); Object.keys(c).forEach((k) => { if (k.indexOf(p.key + '-') === 0) delete c[k]; }); this.setState({ checks: c }); }
+    };
+  }
+}
+</script>
+</body>
+</html>
